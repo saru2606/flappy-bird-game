@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3ca8d6"/>
+      <stop offset="100%" stop-color="#8ae2f2"/>
+    </linearGradient>
+    <radialGradient id="bodyGrad" cx="42%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffe878"/>
+      <stop offset="65%" stop-color="#f8b929"/>
+      <stop offset="100%" stop-color="#e58317"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <!-- Tail -->
+  <path d="M16 32 L7 26 L10 33 L6 39 L16 37 Z" fill="#e07a16" stroke="#3d240c" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="30" cy="33" rx="17" ry="13" fill="url(#bodyGrad)" stroke="#3d240c" stroke-width="2.4"/>
+  <!-- Belly -->
+  <ellipse cx="31" cy="38.5" rx="10" ry="5" fill="#fff7d6" opacity="0.75"/>
+  <!-- Eye -->
+  <circle cx="38" cy="28.5" r="5.5" fill="#ffffff" stroke="#3d240c" stroke-width="2"/>
+  <circle cx="39.5" cy="28.5" r="2.4" fill="#18212b"/>
+  <circle cx="40.5" cy="27.5" r="0.9" fill="#ffffff"/>
+  <!-- Beak -->
+  <path d="M43 32 Q55 32 55 36 L43 37 Z" fill="#ff6b2b" stroke="#3d240c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M43 37 L53 37 Q51 41 43 40.5 Z" fill="#e04e16" stroke="#3d240c" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Wing -->
+  <ellipse cx="26" cy="34" rx="8.5" ry="5.2" transform="rotate(-10 26 34)" fill="#fff3b8" stroke="#3d240c" stroke-width="2"/>
+</svg>

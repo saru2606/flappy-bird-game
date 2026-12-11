@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="A polished, responsive 2D Flappy Bird browser game built with HTML5 Canvas, CSS3, and Vanilla JavaScript.">
+  <title>Flappy Bird — 2D Arcade Game</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-wrapper">
+    <div class="game-shell" id="game-shell">
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas
+          id="game-canvas"
+          width="400"
+          height="640"
+          aria-label="Flappy Bird Game Canvas"
+        ></canvas>
+
+        <!-- Persistent Top HUD -->
+        <div class="hud-top">
+          <div class="score-pill" id="live-score" aria-live="polite" hidden>0</div>
+          <button
+            type="button"
+            id="sound-toggle"
+            class="icon-btn"
+            aria-label="Toggle sound effects"
+            aria-pressed="true"
+            title="Sound On (M)"
+          >
+            <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/>
+              <path d="M23 9l-6 6M17 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Start Screen Overlay -->
+        <section class="overlay start-overlay" id="start-screen" aria-labelledby="game-title">
+          <div class="overlay-card start-card">
+            <div class="brand-badge">ARCADE EDITION</div>
+            <h1 class="game-title" id="game-title">Flappy Bird</h1>
+            <p class="game-subtitle">Soar through the pipes and beat your high score!</p>
+
+            <div class="stat-row single">
+              <div class="stat-box best-box">
+                <span class="stat-label">BEST SCORE</span>
+                <span class="stat-value" id="start-best-score">0</span>
+              </div>
+            </div>
+
+            <button type="button" class="primary-btn" id="play-btn">
+              <span>Play Now</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" fill="currentColor"/>
+              </svg>
+            </button>
+
+            <div class="controls-hint" aria-label="Game controls">
+              <span><kbd>Space</kbd> / Click / Tap to Flap</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Over Screen Overlay -->
+        <section class="overlay" id="game-over-screen" aria-labelledby="game-over-title" hidden>
+          <div class="overlay-card gameover-card">
+            <div class="gameover-header">
+              <h2 class="gameover-title" id="game-over-title">Game Over</h2>
+              <span class="new-best-badge" id="new-best-badge" hidden>NEW BEST!</span>
+            </div>
+
+            <div class="medal-row">
+              <div class="medal-badge" id="medal-badge" data-tier="none" aria-hidden="true">
+                <span class="medal-star">★</span>
+              </div>
+              <div class="medal-info">
+                <span class="medal-label">RANK</span>
+                <span class="medal-name" id="medal-name">Rookie Flyer</span>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box">
+                <span class="stat-label">SCORE</span>
+                <span class="stat-value" id="final-score">0</span>
+              </div>
+              <div class="stat-box best-box">
+                <span class="stat-label">BEST</span>
+                <span class="stat-value" id="gameover-best-score">0</span>
+              </div>
+            </div>
+
+            <button type="button" class="primary-btn restart-btn" id="restart-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+              </svg>
+              <span>Restart</span>
+            </button>
+
+            <div class="controls-hint">
+              <span>Press <kbd>Space</kbd> or tap Restart</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
