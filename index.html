@@ -82,6 +82,11 @@
               <strong class="active-bird-name" id="home-selected-bird">Classic Yellow Bird</strong>
             </div>
 
+            <div class="active-bird-strip active-level-strip">
+              <span class="active-bird-label">Starting at:</span>
+              <strong class="active-bird-name" id="home-selected-level">Level 1 — Green Valley</strong>
+            </div>
+
             <div class="home-actions">
               <button type="button" class="primary-btn" id="play-btn">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -95,7 +100,14 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z" fill="currentColor"/>
                   </svg>
-                  <span>Bird Collection</span>
+                  <span>Birds</span>
+                </button>
+
+                <button type="button" class="secondary-btn level-select-btn" id="open-level-select-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor"/>
+                  </svg>
+                  <span>Levels</span>
                 </button>
 
                 <button type="button" class="secondary-btn settings-btn" id="open-settings-btn">
@@ -188,6 +200,28 @@
             </p>
 
             <div class="bird-grid scrollable-area" id="bird-grid" role="list"></div>
+          </div>
+        </section>
+
+        <!-- Level Selection Screen Overlay -->
+        <section class="overlay subscreen-overlay" id="level-select-screen" aria-labelledby="level-select-title" hidden>
+          <div class="overlay-card collection-card">
+            <header class="subscreen-header">
+              <button type="button" class="back-btn" id="level-select-back-btn" aria-label="Back to Home">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Back</span>
+              </button>
+              <h2 class="subscreen-title" id="level-select-title">Level Selection</h2>
+              <span class="collection-progress" id="level-progress">1/5</span>
+            </header>
+
+            <p class="collection-subtitle">
+              Start from any unlocked environment!
+            </p>
+
+            <div class="bird-grid scrollable-area" id="level-grid" role="list"></div>
           </div>
         </section>
 

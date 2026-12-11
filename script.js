@@ -25,6 +25,7 @@
     HOME: 'home',
     SETTINGS: 'settings',
     COLLECTION: 'collection',
+    LEVEL_SELECT: 'levelselect',
     GAME: 'game',
     GAME_OVER: 'gameover',
   });
@@ -61,6 +62,7 @@
     VIBRATION_ENABLED: 'flappy_bird_vibration_enabled',
     UNLOCKED_BIRDS: 'flappy_bird_unlocked_birds',
     SELECTED_BIRD: 'flappy_bird_selected_bird',
+    SELECTED_LEVEL: 'flappy_bird_selected_level',
   });
 
   const BIRD_SKINS = Object.freeze([
@@ -166,7 +168,9 @@
     {
       level: 1,
       minScore: 0,
+      unlockScore: 0,
       name: 'Green Valley',
+      speedBoost: 0,       // px/s added on top of score-based speed
       // Sky gradient stops [position, color]
       skyStops: [
         [0,    '#3ca8d6'],
@@ -199,7 +203,9 @@
     {
       level: 2,
       minScore: 10,
+      unlockScore: 10,
       name: 'Sunset Hills',
+      speedBoost: 15,      // +15 px/s over Level 1
       skyStops: [
         [0,    '#1a0a2e'],
         [0.22, '#6b2060'],
@@ -230,7 +236,9 @@
     {
       level: 3,
       minScore: 25,
+      unlockScore: 25,
       name: 'Frozen Kingdom',
+      speedBoost: 30,      // +30 px/s over Level 1
       skyStops: [
         [0,    '#0d2b4a'],
         [0.4,  '#1a5f8a'],
@@ -260,7 +268,9 @@
     {
       level: 4,
       minScore: 50,
+      unlockScore: 50,
       name: 'Midnight Sky',
+      speedBoost: 45,      // +45 px/s over Level 1
       skyStops: [
         [0,    '#020814'],
         [0.4,  '#0d1a3a'],
@@ -290,7 +300,9 @@
     {
       level: 5,
       minScore: 100,
+      unlockScore: 100,
       name: 'Lava World',
+      speedBoost: 60,      // +60 px/s over Level 1
       skyStops: [
         [0,    '#0a0000'],
         [0.3,  '#3a0800'],
@@ -366,8 +378,10 @@
   const homeBestScoreEl = document.getElementById('home-best-score');
   const homeRankEl = document.getElementById('home-rank');
   const homeSelectedBirdEl = document.getElementById('home-selected-bird');
+  const homeSelectedLevelEl = document.getElementById('home-selected-level');
   const playBtn = document.getElementById('play-btn');
   const openCollectionBtn = document.getElementById('open-collection-btn');
+  const openLevelSelectBtn = document.getElementById('open-level-select-btn');
   const openSettingsBtn = document.getElementById('open-settings-btn');
 
   // Settings Screen
@@ -382,6 +396,12 @@
   const collectionBackBtn = document.getElementById('collection-back-btn');
   const collectionProgressEl = document.getElementById('collection-progress');
   const birdGridEl = document.getElementById('bird-grid');
+
+  // Level Select Screen
+  const levelSelectScreen = document.getElementById('level-select-screen');
+  const levelSelectBackBtn = document.getElementById('level-select-back-btn');
+  const levelProgressEl = document.getElementById('level-progress');
+  const levelGridEl = document.getElementById('level-grid');
 
   // Game Over Screen
   const gameOverScreen = document.getElementById('game-over-screen');
@@ -651,6 +671,16 @@
     return 'classic';
   }
 
+  function loadInitialSelectedLevel(bestScore) {
+    const storedLevel = parseInt(readStorage(STORAGE_KEYS.SELECTED_LEVEL, '1'), 10) || 1;
+    const theme = LEVEL_THEMES.find((t) => t.level === storedLevel);
+    if (theme && bestScore >= theme.unlockScore) {
+      return theme;
+    }
+    writeStorage(STORAGE_KEYS.SELECTED_LEVEL, '1');
+    return LEVEL_THEMES[0];
+  }
+
   // ============================================================================
   // Game State
   // ============================================================================
@@ -664,6 +694,7 @@
   );
   const initialUnlockedBirds = loadInitialUnlockedBirds(initialBestScore);
   const initialSelectedBirdId = loadInitialSelectedBird(initialUnlockedBirds);
+  const initialSelectedLevel = loadInitialSelectedLevel(initialBestScore);
 
   const state = {
     mode: GAME_STATE.HOME,
@@ -673,6 +704,7 @@
     isNewBest: false,
     unlockedBirds: initialUnlockedBirds,
     selectedBirdId: initialSelectedBirdId,
+    selectedStartLevel: initialSelectedLevel,  // chosen start environment
     newlyUnlockedThisRun: [],
     toastTimerId: null,
     elapsed: 0,
@@ -687,10 +719,10 @@
     // Level / environment
     currentLevel: LEVEL_THEMES[0],
     prevLevel: LEVEL_THEMES[0],
-    levelTransition: 0,       // 0 = no transition; > 0 = seconds remaining to show banner
-    levelTransitionName: '',  // Name of the new level to display in banner
+    levelTransition: 0,
+    levelTransitionName: '',
     levelTransitionNum: 1,
-    bgBlendAlpha: 0,          // 0 = fully prevLevel bg; 1 = fully currentLevel bg
+    bgBlendAlpha: 0,
   };
 
   const bird = {
@@ -730,9 +762,10 @@
   // ============================================================================
 
   function getCurrentPipeSpeed() {
+    const boost = state.currentLevel ? state.currentLevel.speedBoost : 0;
     return Math.min(
       DIFFICULTY.MAX_SPEED,
-      DIFFICULTY.BASE_SPEED + state.score * DIFFICULTY.SPEED_STEP
+      DIFFICULTY.BASE_SPEED + boost + state.score * DIFFICULTY.SPEED_STEP
     );
   }
 
@@ -1048,6 +1081,12 @@
     homeRankEl.textContent = rank.name;
     homeRankEl.setAttribute('data-rank', rank.id);
     homeSelectedBirdEl.textContent = activeSkin.name;
+
+    if (homeSelectedLevelEl) {
+      const lvl = state.selectedStartLevel;
+      homeSelectedLevelEl.textContent = `Level ${lvl.level}: ${lvl.name}`;
+      homeSelectedLevelEl.setAttribute('data-level', lvl.level);
+    }
   }
 
   function syncAllUI() {
@@ -1061,6 +1100,7 @@
     homeScreen.hidden = targetScreen !== SCREEN.HOME;
     settingsScreen.hidden = targetScreen !== SCREEN.SETTINGS;
     collectionScreen.hidden = targetScreen !== SCREEN.COLLECTION;
+    levelSelectScreen.hidden = targetScreen !== SCREEN.LEVEL_SELECT;
     gameOverScreen.hidden = targetScreen !== SCREEN.GAME_OVER;
 
     const showQuickSoundBtn =
@@ -1079,6 +1119,9 @@
       renderBirdCollection();
     } else if (targetScreen === SCREEN.SETTINGS) {
       syncSettingsUI();
+    } else if (targetScreen === SCREEN.LEVEL_SELECT) {
+      levelGridEl.scrollTop = 0;
+      renderLevelSelection();
     }
   }
 
@@ -1253,6 +1296,110 @@
   }
 
   // ============================================================================
+  // Level Selection Screen
+  // ============================================================================
+
+  function renderLevelSelection() {
+    // Count how many levels are unlocked based on bestScore
+    let unlockedCount = 0;
+    for (let i = 0; i < LEVEL_THEMES.length; i += 1) {
+      if (state.bestScore >= LEVEL_THEMES[i].unlockScore) {
+        unlockedCount += 1;
+      }
+    }
+    levelProgressEl.textContent = `${unlockedCount}/${LEVEL_THEMES.length}`;
+    levelGridEl.innerHTML = '';
+
+    for (let i = 0; i < LEVEL_THEMES.length; i += 1) {
+      const lvl = LEVEL_THEMES[i];
+      const isUnlocked = state.bestScore >= lvl.unlockScore;
+      const isSelected = isUnlocked && state.selectedStartLevel.level === lvl.level;
+
+      const card = document.createElement('article');
+      card.className = 'level-card';
+      card.setAttribute('role', 'listitem');
+      card.dataset.level = lvl.level;
+      if (!isUnlocked) card.classList.add('is-locked');
+      if (isSelected) card.classList.add('is-selected');
+
+      // Preview gradient box
+      const previewWrap = document.createElement('div');
+      previewWrap.className = 'level-preview-wrap';
+
+      const preview = document.createElement('div');
+      preview.className = 'level-preview';
+      preview.setAttribute('data-level', lvl.level);
+      preview.setAttribute('aria-label', `${lvl.name} preview`);
+      previewWrap.appendChild(preview);
+
+      const lockBadge = document.createElement('div');
+      lockBadge.className = 'level-lock-badge';
+      lockBadge.hidden = isUnlocked;
+      lockBadge.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z" fill="currentColor"/></svg>';
+      previewWrap.appendChild(lockBadge);
+
+      const nameEl = document.createElement('h3');
+      nameEl.className = 'level-card-name';
+      nameEl.textContent = lvl.name;
+
+      const reqEl = document.createElement('span');
+      reqEl.className = 'level-card-req';
+      reqEl.textContent =
+        lvl.unlockScore === 0 ? 'Default' : `Best Score: ${lvl.unlockScore}`;
+
+      const statusPill = document.createElement('span');
+      statusPill.className = 'level-status-pill';
+      if (!isUnlocked) {
+        statusPill.classList.add('status-locked');
+        statusPill.textContent = 'Locked';
+      } else if (isSelected) {
+        statusPill.classList.add('status-selected');
+        statusPill.textContent = 'Selected';
+      } else {
+        statusPill.classList.add('status-unlocked');
+        statusPill.textContent = 'Unlocked';
+      }
+
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.className = 'level-select-btn';
+
+      if (!isUnlocked) {
+        actionBtn.disabled = true;
+        actionBtn.textContent = `Need ${lvl.unlockScore}+`;
+      } else if (isSelected) {
+        actionBtn.disabled = true;
+        actionBtn.classList.add('btn-selected');
+        actionBtn.textContent = 'Selected';
+      } else {
+        actionBtn.textContent = 'Select';
+        actionBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectStartLevel(lvl.level);
+        });
+      }
+
+      card.appendChild(previewWrap);
+      card.appendChild(nameEl);
+      card.appendChild(reqEl);
+      card.appendChild(statusPill);
+      card.appendChild(actionBtn);
+      levelGridEl.appendChild(card);
+    }
+  }
+
+  function selectStartLevel(levelNum) {
+    const theme = LEVEL_THEMES.find((t) => t.level === levelNum);
+    if (!theme || state.bestScore < theme.unlockScore) return;
+
+    state.selectedStartLevel = theme;
+    writeStorage(STORAGE_KEYS.SELECTED_LEVEL, String(levelNum));
+    syncHomeScreen();
+    renderLevelSelection();
+  }
+
+  // ============================================================================
   // Game Lifecycle & Scoring
   // ============================================================================
 
@@ -1265,9 +1412,9 @@
     liveScoreEl.classList.add('bump');
     window.setTimeout(() => liveScoreEl.classList.remove('bump'), 140);
 
-    // Check for level progression
+    // Check for level progression (never go backward)
     const newLevel = getLevelForScore(state.score);
-    if (newLevel.level !== state.currentLevel.level) {
+    if (newLevel.level > state.currentLevel.level) {
       triggerLevelTransition(newLevel);
     }
 
@@ -1298,15 +1445,16 @@
     state.shakeTime = 0;
     state.lastGapCenter = PLAYABLE_HEIGHT * 0.48;
 
-    // Reset to Level 1
-    state.currentLevel = LEVEL_THEMES[0];
-    state.prevLevel = LEVEL_THEMES[0];
+    // Start from the player's chosen level
+    const startTheme = state.selectedStartLevel || LEVEL_THEMES[0];
+    state.currentLevel = startTheme;
+    state.prevLevel = startTheme;
     state.levelTransition = 0;
     state.bgBlendAlpha = 1;
-    levelNumEl.textContent = '1';
-    levelNameEl.textContent = LEVEL_THEMES[0].name;
-    levelPillEl.setAttribute('data-level', '1');
-    resetEnvParticles(LEVEL_THEMES[0]);
+    levelNumEl.textContent = startTheme.level;
+    levelNameEl.textContent = startTheme.name;
+    levelPillEl.setAttribute('data-level', startTheme.level);
+    resetEnvParticles(startTheme);
 
     pipes.length = 0;
     particles.length = 0;
@@ -2491,14 +2639,22 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Escape' && !e.repeat) {
-      if (state.activeScreen === SCREEN.SETTINGS || state.activeScreen === SCREEN.COLLECTION) {
+      if (
+        state.activeScreen === SCREEN.SETTINGS ||
+        state.activeScreen === SCREEN.COLLECTION ||
+        state.activeScreen === SCREEN.LEVEL_SELECT
+      ) {
         goToHomeScreen();
       }
       return;
     }
 
     if (e.code === 'Space') {
-      if (state.activeScreen === SCREEN.SETTINGS || state.activeScreen === SCREEN.COLLECTION) {
+      if (
+        state.activeScreen === SCREEN.SETTINGS ||
+        state.activeScreen === SCREEN.COLLECTION ||
+        state.activeScreen === SCREEN.LEVEL_SELECT
+      ) {
         return;
       }
 
@@ -2537,6 +2693,17 @@
   openSettingsBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     navigateToScreen(SCREEN.SETTINGS);
+  });
+
+  // Level Select screen controls
+  openLevelSelectBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navigateToScreen(SCREEN.LEVEL_SELECT);
+  });
+
+  levelSelectBackBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToHomeScreen();
   });
 
   // Settings screen controls
@@ -2583,11 +2750,13 @@
     soundToggleBtn,
     playBtn,
     openCollectionBtn,
+    openLevelSelectBtn,
     openSettingsBtn,
     settingsBackBtn,
     settingSoundSwitch,
     settingVibrationSwitch,
     collectionBackBtn,
+    levelSelectBackBtn,
     restartBtn,
     gameOverHomeBtn,
   ];

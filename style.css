@@ -424,7 +424,7 @@ body {
 
 .secondary-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
 }
 
@@ -1088,8 +1088,176 @@ body {
 }
 
 /* ==========================================================================
-   Animations & Mobile Tweaks
+   Level Selection Cards
    ========================================================================== */
+
+.level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 9px 10px;
+  border-radius: 15px;
+  background: #f6eed9;
+  border: 2px solid #dfd0ac;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.level-card.is-selected {
+  background: #fff9e2;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28), 0 6px 14px rgba(245, 158, 11, 0.16);
+}
+
+.level-card.is-locked {
+  background: #eae4d6;
+  border-color: #cfc6b2;
+  opacity: 0.9;
+}
+
+/* Sky preview strip */
+.level-preview {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(37, 43, 51, 0.1);
+  position: relative;
+}
+
+/* Each level gets a gradient background on the preview via data-level */
+.level-preview[data-level="1"] {
+  background: linear-gradient(to bottom, #3ca8d6 0%, #6cd0e8 55%, #73c99b 100%);
+}
+.level-preview[data-level="2"] {
+  background: linear-gradient(to bottom, #1a0a2e 0%, #6b2060 40%, #d9622b 75%, #fce07a 100%);
+}
+.level-preview[data-level="3"] {
+  background: linear-gradient(to bottom, #0d2b4a 0%, #1a5f8a 45%, #8ed4f0 85%, #dff4fc 100%);
+}
+.level-preview[data-level="4"] {
+  background: linear-gradient(to bottom, #020814 0%, #0d1a3a 40%, #1e1058 75%, #160838 100%);
+}
+.level-preview[data-level="5"] {
+  background: linear-gradient(to bottom, #0a0000 0%, #3a0800 30%, #8a1a00 65%, #d04000 100%);
+}
+
+.level-preview-lock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 15, 30, 0.42);
+  color: #ffffff;
+}
+
+.level-preview-lock svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sun/moon accent in preview */
+.level-preview::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  right: 10px;
+  top: 6px;
+}
+.level-preview[data-level="1"]::after { background: rgba(255,250,180,0.75); }
+.level-preview[data-level="2"]::after { background: rgba(255,180,80,0.80); }
+.level-preview[data-level="3"]::after { background: rgba(200,230,255,0.70); width:14px; height:14px; }
+.level-preview[data-level="4"]::after { background: rgba(240,240,200,0.90); width:14px; height:14px; }
+.level-preview[data-level="5"]::after { background: rgba(255,120,20,0.80); }
+
+.level-card-num {
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #7c6f55;
+}
+
+.level-card-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  line-height: 1.15;
+}
+
+.level-card-req {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.level-card-speed {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Reuse bird-status-pill styles for level status */
+.level-select-btn {
+  width: 100%;
+  margin-top: auto;
+  border: none;
+  border-radius: 10px;
+  padding: 7px 8px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--btn-green);
+  box-shadow: 0 3px 0 var(--btn-green-shadow);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.level-select-btn:hover:not(:disabled) {
+  background: var(--btn-green-hover);
+}
+
+.level-select-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--btn-green-shadow);
+}
+
+.level-select-btn.btn-selected {
+  background: var(--btn-amber);
+  box-shadow: 0 3px 0 var(--btn-amber-shadow);
+  cursor: default;
+}
+
+.level-select-btn:disabled:not(.btn-selected) {
+  background: #94a3b8;
+  box-shadow: 0 3px 0 #64748b;
+  color: #f8fafc;
+  cursor: not-allowed;
+}
+
+/* Level button on home */
+.level-select-btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Level-select button on home screen */
+.level-select-home-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  box-shadow: 0 4px 0 #15803d, 0 7px 14px rgba(21, 128, 61, 0.22) !important;
+}
+.level-select-home-btn:hover {
+  filter: brightness(1.08);
+}
+
+
 
 @keyframes fadeIn {
   from {
