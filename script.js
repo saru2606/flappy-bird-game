@@ -203,11 +203,11 @@
   ]);
 
   const RANKS = Object.freeze([
-    { minScore: 400, id: 'legend',  name: 'Legend'  },
-    { minScore: 250, id: 'master',  name: 'Master'  },
-    { minScore: 100, id: 'expert',  name: 'Expert'  },
-    { minScore: 50,  id: 'skilled', name: 'Skilled' },
-    { minScore: 10,  id: 'rookie',  name: 'Rookie'  },
+    { minScore: 135, id: 'legend',  name: 'Legend'  },
+    { minScore: 90,  id: 'master',  name: 'Master'  },
+    { minScore: 60,  id: 'expert',  name: 'Expert'  },
+    { minScore: 30,  id: 'skilled', name: 'Skilled' },
+    { minScore: 15,  id: 'rookie',  name: 'Rookie'  },
     { minScore: 0,   id: 'beginner',name: 'Beginner'},
   ]);
 
@@ -221,7 +221,7 @@
       minScore: 0,
       unlockScore: 0,
       name: 'Green Valley',
-      speedBoost: 0,       // px/s added on top of score-based speed
+      speedBoost: 0,
       // Sky gradient stops [position, color]
       skyStops: [
         [0,    '#3ca8d6'],
@@ -253,10 +253,10 @@
     },
     {
       level: 2,
-      minScore: 10,
-      unlockScore: 10,
+      minScore: 15,
+      unlockScore: 15,
       name: 'Sunset Hills',
-      speedBoost: 15,      // +15 px/s over Level 1
+      speedBoost: 15,
       skyStops: [
         [0,    '#1a0a2e'],
         [0.22, '#6b2060'],
@@ -286,10 +286,10 @@
     },
     {
       level: 3,
-      minScore: 25,
-      unlockScore: 25,
+      minScore: 30,
+      unlockScore: 30,
       name: 'Frozen Kingdom',
-      speedBoost: 30,      // +30 px/s over Level 1
+      speedBoost: 30,
       skyStops: [
         [0,    '#0d2b4a'],
         [0.4,  '#1a5f8a'],
@@ -318,10 +318,10 @@
     },
     {
       level: 4,
-      minScore: 50,
-      unlockScore: 50,
+      minScore: 45,
+      unlockScore: 45,
       name: 'Midnight Sky',
-      speedBoost: 45,      // +45 px/s over Level 1
+      speedBoost: 45,
       skyStops: [
         [0,    '#020814'],
         [0.4,  '#0d1a3a'],
@@ -350,10 +350,10 @@
     },
     {
       level: 5,
-      minScore: 100,
-      unlockScore: 100,
+      minScore: 60,
+      unlockScore: 60,
       name: 'Lava World',
-      speedBoost: 60,      // +60 px/s over Level 1
+      speedBoost: 60,
       skyStops: [
         [0,    '#0a0000'],
         [0.3,  '#3a0800'],
@@ -382,10 +382,10 @@
     },
     {
       level: 6,
-      minScore: 150,
-      unlockScore: 150,
+      minScore: 75,
+      unlockScore: 75,
       name: 'Ocean Adventure',
-      speedBoost: 75,      // +75 px/s over Level 1
+      speedBoost: 75,
       skyStops: [
         [0,    '#0a3d5c'],
         [0.4,  '#1a6ea8'],
@@ -414,10 +414,10 @@
     },
     {
       level: 7,
-      minScore: 200,
-      unlockScore: 200,
+      minScore: 90,
+      unlockScore: 90,
       name: 'Enchanted Forest',
-      speedBoost: 90,      // +90 px/s over Level 1
+      speedBoost: 90,
       skyStops: [
         [0,    '#1a2838'],
         [0.4,  '#2a4858'],
@@ -446,10 +446,10 @@
     },
     {
       level: 8,
-      minScore: 250,
-      unlockScore: 250,
+      minScore: 105,
+      unlockScore: 105,
       name: 'Cosmic Galaxy',
-      speedBoost: 105,     // +105 px/s over Level 1
+      speedBoost: 105,
       skyStops: [
         [0,    '#000510'],
         [0.3,  '#0a0a28'],
@@ -478,10 +478,10 @@
     },
     {
       level: 9,
-      minScore: 300,
-      unlockScore: 300,
+      minScore: 120,
+      unlockScore: 120,
       name: 'Desert Kingdom',
-      speedBoost: 120,     // +120 px/s over Level 1
+      speedBoost: 120,
       skyStops: [
         [0,    '#d87820'],
         [0.4,  '#f8a840'],
@@ -510,10 +510,10 @@
     },
     {
       level: 10,
-      minScore: 400,
-      unlockScore: 400,
+      minScore: 135,
+      unlockScore: 135,
       name: 'Sky Kingdom',
-      speedBoost: 135,     // +135 px/s over Level 1
+      speedBoost: 135,
       skyStops: [
         [0,    '#c8e8ff'],
         [0.4,  '#e8f4ff'],
@@ -588,8 +588,6 @@
   const homeScreen = document.getElementById('home-screen');
   const homeBestScoreEl = document.getElementById('home-best-score');
   const homeRankEl = document.getElementById('home-rank');
-  const homeSelectedBirdEl = document.getElementById('home-selected-bird');
-  const homeSelectedLevelEl = document.getElementById('home-selected-level');
   const playBtn = document.getElementById('play-btn');
   const openCollectionBtn = document.getElementById('open-collection-btn');
   const openLevelSelectBtn = document.getElementById('open-level-select-btn');
@@ -1107,17 +1105,52 @@
     ];
     const type = types[Math.floor(Math.random() * types.length)];
 
-    // Safe Y position within playable area
-    const minY = 80;
-    const maxY = PLAYABLE_HEIGHT - 80;
-    const y = minY + Math.random() * (maxY - minY);
+    // Find the rightmost pipe that is off-screen or near the right edge
+    // so the power-up enters with that pipe pair
+    let targetPipe = null;
+    for (let i = pipes.length - 1; i >= 0; i -= 1) {
+      if (pipes[i].x > LOGICAL_WIDTH * 0.5) {
+        targetPipe = pipes[i];
+        break;
+      }
+    }
 
-    powerups.push({
-      type,
-      x: LOGICAL_WIDTH + 50,
-      y,
-      collected: false,
-    });
+    // Fall back to any pipe ahead of the bird
+    if (!targetPipe) {
+      for (let i = 0; i < pipes.length; i += 1) {
+        if (pipes[i].x > bird.x + 80) {
+          targetPipe = pipes[i];
+          break;
+        }
+      }
+    }
+
+    // No usable pipe found — skip spawn
+    if (!targetPipe) return;
+
+    // Calculate safe Y inside the pipe gap
+    const gapTop    = targetPipe.topHeight;        // bottom of top pipe
+    const gapBottom = targetPipe.bottomY;          // top of bottom pipe
+    const gapHeight = gapBottom - gapTop;
+
+    // Need enough room: 2 * POWERUP_RADIUS clearance from each edge
+    const margin    = POWERUP_RADIUS + 8;
+    const safeTop   = gapTop + margin;
+    const safeBot   = gapBottom - margin;
+
+    if (safeBot <= safeTop) {
+      // Gap too tight for the power-up — skip
+      return;
+    }
+
+    const gapCenter = (safeTop + safeBot) / 2;
+    const halfRange = (safeBot - safeTop) / 2;
+    const y = gapCenter + (Math.random() - 0.5) * halfRange;
+
+    // Place power-up horizontally at the center of the pipe gap
+    const x = targetPipe.x + DIFFICULTY.PIPE_WIDTH / 2;
+
+    powerups.push({ type, x, y, collected: false });
   }
 
   function updatePowerups(dt, speed) {
@@ -1506,18 +1539,10 @@
 
   function syncHomeScreen() {
     const rank = getRankForScore(state.bestScore);
-    const activeSkin = getSkinById(state.selectedBirdId);
 
     homeBestScoreEl.textContent = String(state.bestScore);
     homeRankEl.textContent = rank.name;
     homeRankEl.setAttribute('data-rank', rank.id);
-    homeSelectedBirdEl.textContent = activeSkin.name;
-
-    if (homeSelectedLevelEl) {
-      const lvl = state.selectedStartLevel;
-      homeSelectedLevelEl.textContent = `Level ${lvl.level}: ${lvl.name}`;
-      homeSelectedLevelEl.setAttribute('data-level', lvl.level);
-    }
   }
 
   function syncAllUI() {
