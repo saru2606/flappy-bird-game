@@ -139,11 +139,16 @@ body {
 }
 
 /* Per-level pill accent colors */
-.level-pill[data-level="1"] { border-color: rgba(126, 211, 70, 0.6); }
-.level-pill[data-level="2"] { border-color: rgba(251, 148, 50, 0.6); }
-.level-pill[data-level="3"] { border-color: rgba(130, 220, 255, 0.7); }
-.level-pill[data-level="4"] { border-color: rgba(167, 139, 250, 0.7); }
-.level-pill[data-level="5"] { border-color: rgba(255, 90, 50, 0.7); }
+.level-pill[data-level="1"]  { border-color: rgba(126, 211, 70, 0.6); }
+.level-pill[data-level="2"]  { border-color: rgba(251, 148, 50, 0.6); }
+.level-pill[data-level="3"]  { border-color: rgba(130, 220, 255, 0.7); }
+.level-pill[data-level="4"]  { border-color: rgba(167, 139, 250, 0.7); }
+.level-pill[data-level="5"]  { border-color: rgba(255, 90, 50, 0.7); }
+.level-pill[data-level="6"]  { border-color: rgba(60, 180, 240, 0.7); }
+.level-pill[data-level="7"]  { border-color: rgba(100, 220, 100, 0.7); }
+.level-pill[data-level="8"]  { border-color: rgba(200, 140, 255, 0.7); }
+.level-pill[data-level="9"]  { border-color: rgba(255, 200, 60, 0.7); }
+.level-pill[data-level="10"] { border-color: rgba(255, 255, 255, 0.85); }
 
 
 
@@ -499,6 +504,13 @@ body {
 [data-rank="master"] {
   background: linear-gradient(135deg, #fde047, #d97706);
   color: #3f2200;
+}
+
+[data-rank="legend"] {
+  background: linear-gradient(135deg, #f0f9ff, #c7d2fe);
+  background-image: linear-gradient(135deg, #fbbf24, #f59e0b, #ec4899, #a855f7);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
 }
 
 /* ==========================================================================
@@ -1145,6 +1157,21 @@ body {
 .level-preview[data-level="5"] {
   background: linear-gradient(to bottom, #0a0000 0%, #3a0800 30%, #8a1a00 65%, #d04000 100%);
 }
+.level-preview[data-level="6"] {
+  background: linear-gradient(to bottom, #0a3d5c 0%, #1a6ea8 40%, #3aa4d8 75%, #7dd3f0 100%);
+}
+.level-preview[data-level="7"] {
+  background: linear-gradient(to bottom, #1a2838 0%, #2a4858 40%, #5a8878 75%, #8ac898 100%);
+}
+.level-preview[data-level="8"] {
+  background: linear-gradient(to bottom, #000510 0%, #0a0a28 35%, #1a1548 65%, #2a1a58 100%);
+}
+.level-preview[data-level="9"] {
+  background: linear-gradient(to bottom, #d87820 0%, #f8a840 40%, #fcc870 75%, #ffe8a8 100%);
+}
+.level-preview[data-level="10"] {
+  background: linear-gradient(to bottom, #c8e8ff 0%, #e8f4ff 40%, #f8fcff 75%, #ffffff 100%);
+}
 
 .level-preview-lock {
   position: absolute;
@@ -1170,11 +1197,16 @@ body {
   right: 10px;
   top: 6px;
 }
-.level-preview[data-level="1"]::after { background: rgba(255,250,180,0.75); }
-.level-preview[data-level="2"]::after { background: rgba(255,180,80,0.80); }
-.level-preview[data-level="3"]::after { background: rgba(200,230,255,0.70); width:14px; height:14px; }
-.level-preview[data-level="4"]::after { background: rgba(240,240,200,0.90); width:14px; height:14px; }
-.level-preview[data-level="5"]::after { background: rgba(255,120,20,0.80); }
+.level-preview[data-level="1"]::after  { background: rgba(255,250,180,0.75); }
+.level-preview[data-level="2"]::after  { background: rgba(255,180,80,0.80); }
+.level-preview[data-level="3"]::after  { background: rgba(200,230,255,0.70); width:14px; height:14px; }
+.level-preview[data-level="4"]::after  { background: rgba(240,240,200,0.90); width:14px; height:14px; }
+.level-preview[data-level="5"]::after  { background: rgba(255,120,20,0.80); }
+.level-preview[data-level="6"]::after  { background: rgba(255,245,160,0.80); }
+.level-preview[data-level="7"]::after  { background: rgba(180,255,180,0.60); width:14px; height:14px; }
+.level-preview[data-level="8"]::after  { background: rgba(220,160,255,0.85); width:12px; height:12px; }
+.level-preview[data-level="9"]::after  { background: rgba(255,240,160,0.90); }
+.level-preview[data-level="10"]::after { background: rgba(255,250,220,0.90); }
 
 .level-card-num {
   font-size: 0.62rem;
@@ -1246,6 +1278,43 @@ body {
 .level-select-btn:focus-visible {
   outline: 3px solid #2563eb;
   outline-offset: 2px;
+}
+
+/* Level card status pill — mirrors .bird-status-pill */
+.level-status-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+/* level-preview-wrap — mirrors .bird-preview-wrap */
+.level-preview-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* level-lock-badge — mirrors .bird-lock-badge */
+.level-lock-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.42);
+  color: #ffffff;
+}
+
+.level-lock-badge[hidden] {
+  display: none;
+}
+
+.level-lock-badge svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* Level-select button on home screen */

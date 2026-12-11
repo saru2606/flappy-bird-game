@@ -6,25 +6,48 @@ A polished, responsive 2D side-scrolling Flappy Bird game built from scratch usi
 
 ## Features
 
-- **Smooth 60+ FPS Delta-Time Gameplay**: Frame-rate-independent physics using `requestAnimationFrame` with HiDPI (`devicePixelRatio`) canvas crispness.
-- **Original Procedural Graphics**: Multi-layered sky gradient, sun glow, drifting clouds, parallax hills, scrolling striped grass ground, glossy green pipes, particle effects, and an animated blinking/flapping bird.
-- **Responsive Physics & Controls**:
-  - Bird hovers and bobs on the home screen in a ready-to-play state.
-  - Gravity, flap velocity, rotation, and terminal fall speed are all delta-time based.
-  - Debounced input and key-repeat filtering prevent accidental double-flaps.
-- **Accurate Rotated Collision Detection**: Separating Axis Theorem (SAT) on a rotated bird hitbox against pipe shafts, pipe caps, the ceiling, and the ground.
-- **Progressive Difficulty**: Pipe scroll speed gradually increases and pipe gaps subtly narrow as your score climbs.
-- **Home Screen**: Game title, best score, player rank, active bird name, and navigation to Play, Bird Collection, and Settings.
-- **Settings Screen**: Sound Effects and Vibration toggles with ON/OFF state saved to `localStorage`. Vibration uses the browser Vibration API with graceful fallback.
-- **Bird Collection Screen**: Five unlockable bird skins displayed in a responsive card grid with bird previews drawn on Canvas.
-- **Bird Unlocking Progression**: Birds unlock permanently based on best score. Once unlocked they remain available after refresh.
-- **Selected Bird in Gameplay**: The bird chosen in the collection screen is used in every game run, with its own unique color palette, crest, and wing style.
-- **Rank System**: Five ranks (Beginner → Rookie → Skilled → Expert → Master) determined by best score and shown on the home screen and game over screen.
-- **Game Over Screen**: Final score, best score, rank medal, newly unlocked bird banner, Retry and Home buttons.
-- **In-Game Unlock Toast**: Animated notification appears mid-game when a new bird is unlocked.
-- **Web Audio Sound Effects**: Synthesized flap, score, collision, game-over, and unlock sounds. Toggle via `M` key or the corner speaker button.
-- **localStorage Persistence**: Best score, selected bird, unlocked birds, sound setting, and vibration setting all persist across sessions.
-- **Mobile & Desktop Ready**: Scales cleanly to any viewport while preserving the 5:8 aspect ratio.
+- **Smooth 60+ FPS Delta-Time Gameplay** — Frame-rate-independent physics using `requestAnimationFrame` with HiDPI canvas crispness.
+- **Original Procedural Graphics** — Multi-layered sky gradients, sun/moon, parallax scenery, scrolling ground, themed pipes, particle effects, and an animated blinking/flapping bird.
+- **Responsive Physics & Controls** — Gravity, flap velocity, rotation, and terminal fall speed are all delta-time based.
+- **Accurate Rotated Collision Detection** — SAT on a rotated bird hitbox against pipe shafts, pipe caps, ceiling, and ground.
+- **10 Distinct Environments** — Each with unique sky, scenery, pipes, ground, and environmental particles.
+- **Progressive Difficulty** — Speed increases per level, plus a per-score speed ramp. Maximum speed is capped to stay playable.
+- **4 Power-Ups** — Shield, Slow Motion, Score Multiplier (×2), and Bonus Points.
+- **Level Selection** — Choose any unlocked starting level and progress forward automatically.
+- **5 Bird Skins** — Unlockable based on best score.
+- **6 Ranks** — Beginner through Legend.
+- **Home, Settings, Bird Collection, Level Selection, and Game Over screens**.
+- **Web Audio Sound Effects** — Synthesized, zero external dependencies.
+- **Full localStorage Persistence** — Best score, bird selection, level selection, sound and vibration settings.
+- **Mobile & Desktop Ready** — Scales cleanly to any viewport.
+
+---
+
+## 10 Environments
+
+| Level | Name | Min Score | Speed Boost |
+| --- | --- | --- | --- |
+| 1 | Green Valley | 0 | +0 |
+| 2 | Sunset Hills | 10 | +15 |
+| 3 | Frozen Kingdom | 25 | +30 |
+| 4 | Midnight Sky | 50 | +45 |
+| 5 | Lava World | 100 | +60 |
+| 6 | Ocean Adventure | 150 | +75 |
+| 7 | Enchanted Forest | 200 | +90 |
+| 8 | Cosmic Galaxy | 250 | +105 |
+| 9 | Desert Kingdom | 300 | +120 |
+| 10 | Sky Kingdom | 400 | +135 |
+
+---
+
+## Power-Ups
+
+| Power-Up | Effect | Duration |
+| --- | --- | --- |
+| 🛡 Shield | Absorbs one pipe collision | Until hit |
+| ⏱ Slow Motion | Slows pipes to 40% speed | 5 seconds |
+| ×2 Multiplier | Doubles points per pipe | 8 seconds |
+| +5 Bonus | Instantly grants 5 points | Instant |
 
 ---
 
@@ -42,25 +65,26 @@ A polished, responsive 2D side-scrolling Flappy Bird game built from scratch usi
 
 ## Rank System
 
-| Rank | Best Score Range |
+| Rank | Best Score |
 | --- | --- |
 | Beginner | 0 – 9 |
-| Rookie | 10 – 24 |
-| Skilled | 25 – 49 |
-| Expert | 50 – 99 |
-| Master | 100+ |
+| Rookie | 10 – 49 |
+| Skilled | 50 – 99 |
+| Expert | 100 – 249 |
+| Master | 250 – 399 |
+| Legend | 400+ |
 
 ---
 
 ## Technology Stack
 
-- **HTML5** (`index.html`) — Semantic layout, accessible overlays, and Canvas element.
-- **CSS3** (`style.css`) — Responsive viewport scaling, HUD styling, toggle switches, and UI animations.
-- **Vanilla JavaScript** (`script.js`) — Game loop, physics, SAT collision detection, pipe spawner, `localStorage` persistence, Web Audio synthesizer, and Vibration API.
-- **HTML5 Canvas 2D API** — All game world and character rendering, including bird skin previews.
-- **SVG** (`assets/favicon.svg`) — Original vector bird favicon.
+- **HTML5** — Semantic layout, accessible overlays, Canvas element.
+- **CSS3** — Responsive viewport scaling, HUD styling, toggle switches, UI animations.
+- **Vanilla JavaScript** — Game loop, physics, SAT collision, pipe spawner, power-up system, localStorage, Web Audio synthesizer, Vibration API.
+- **HTML5 Canvas 2D API** — All game-world and character rendering.
+- **SVG** — Original vector bird favicon.
 
-No frameworks, bundlers, or external runtime dependencies are required.
+No frameworks, bundlers, or external runtime dependencies.
 
 ---
 
@@ -68,62 +92,38 @@ No frameworks, bundlers, or external runtime dependencies are required.
 
 ```text
 flappy-bird-game/
-├── index.html          # Main HTML document and all screen overlays
-├── style.css           # Responsive layout, arcade UI styling, animations
-├── script.js           # Game engine, physics, rendering, audio, input, progression
-├── README.md           # Project documentation
+├── index.html          # HTML document and all screen overlays
+├── style.css           # Responsive layout, arcade UI, animations
+├── script.js           # Game engine, rendering, audio, power-ups, progression
+├── README.md           # This file
 └── assets/
-    └── favicon.svg     # Original SVG bird icon
+    └── favicon.svg     # SVG bird icon
 ```
 
 ---
 
 ## How to Run Locally
 
-### Option 1: Open Directly in a Browser
-Double-click `index.html` (or drag it into Chrome, Edge, Firefox, or Safari). The game runs with zero build steps or external assets.
-
-### Option 2: Run a Local Development Server
-Using Python:
 ```bash
 python -m http.server 8080
 ```
-Or using Node.js:
-```bash
-npx serve .
-```
-Then open `http://localhost:8080` in your browser.
+Then open `http://localhost:8080`.
 
 ---
 
 ## Controls
 
-| Action | Desktop | Mobile / Tablet |
+| Action | Desktop | Mobile |
 | --- | --- | --- |
-| Start / Retry Game | Click **Play** / **Retry**, or press `Space` | Tap **Play** / **Retry** |
-| Flap Wings | `Space` bar or **Left Mouse Click** | **Tap** anywhere on the game canvas |
-| Toggle Sound | Click speaker icon or press `M` | Tap speaker icon |
-| Close Sub-screen | Press `Escape` | Tap **Back** button |
-
----
-
-## Gameplay Instructions
-
-1. Open the game to reach the **Home Screen**. Your best score and current rank are shown.
-2. Optionally visit **Bird Collection** to select an unlocked bird skin or view unlock requirements.
-3. Visit **Settings** to toggle sound effects and vibration.
-4. Click **Play** (or press `Space`) to launch the bird.
-5. Tap, click, or press `Space` repeatedly to keep the bird airborne and steer through pipe gaps.
-6. Each pipe pair you pass awards **+1 point**. Pipes move faster and gaps narrow as your score rises.
-7. Avoid hitting the pipes, the top boundary, or the ground.
-8. On **Game Over**, your score, best score, and rank are shown. If you unlocked a new bird, it appears in a banner.
-9. Click **Retry** to play again, or **Home** to return to the home screen.
+| Start / Retry | Click **Play** / **Retry** or `Space` | Tap **Play** / **Retry** |
+| Flap | `Space` or left mouse click | Tap canvas |
+| Toggle Sound | Speaker icon or `M` | Tap speaker icon |
+| Close sub-screen | `Escape` | **Back** button |
 
 ---
 
 ## Deploying to GitHub Pages
 
-1. Push this repository to GitHub with `index.html` at the root.
-2. Go to **Settings** → **Pages** in your repository.
-3. Set **Source** to **Deploy from a branch**, choose your `main` branch and `/ (root)`, then click **Save**.
-4. After 1–2 minutes the game will be live at `https://<username>.github.io/<repository-name>/`.
+1. Push to GitHub with `index.html` at the root.
+2. **Settings → Pages → Deploy from branch** → `main` / `(root)` → Save.
+3. Live at `https://<username>.github.io/<repo>/` within a minute or two.

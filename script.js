@@ -43,10 +43,10 @@
 
   const DIFFICULTY = Object.freeze({
     BASE_SPEED: 155,        // starting pipe scroll speed (px/s)
-    MAX_SPEED: 250,         // maximum pipe scroll speed (px/s)
+    MAX_SPEED: 320,         // maximum pipe scroll speed (px/s)
     SPEED_STEP: 2.4,        // speed gained per point
     BASE_GAP: 164,          // starting vertical gap between pipes (px)
-    MIN_GAP: 120,           // minimum vertical gap at high scores (px)
+    MIN_GAP: 110,           // minimum vertical gap at high scores (px)
     GAP_SHRINK: 1.1,        // gap reduction per point
     PIPE_SPACING: 228,      // horizontal spacing between pipe pairs (px)
     PIPE_WIDTH: 62,
@@ -64,6 +64,56 @@
     SELECTED_BIRD: 'flappy_bird_selected_bird',
     SELECTED_LEVEL: 'flappy_bird_selected_level',
   });
+
+  // ============================================================================
+  // Power-Up Configuration
+  // ============================================================================
+
+  const POWERUP_TYPES = Object.freeze({
+    SHIELD:     'shield',
+    SLOW_MO:    'slowmo',
+    MULTIPLIER: 'multiplier',
+    BONUS:      'bonus',
+  });
+
+  const POWERUP_CONFIG = Object.freeze({
+    [POWERUP_TYPES.SHIELD]: {
+      color:       '#00e5ff',
+      glowColor:   'rgba(0, 229, 255, 0.5)',
+      label:       'SHIELD',
+      icon:        'S',
+      duration:    0,       // 0 = consumed on use (not time-based)
+      bgColor:     '#003a4a',
+    },
+    [POWERUP_TYPES.SLOW_MO]: {
+      color:       '#ffe066',
+      glowColor:   'rgba(255, 224, 102, 0.5)',
+      label:       'SLOW',
+      icon:        '⏱',
+      duration:    5,       // seconds
+      bgColor:     '#3a2e00',
+    },
+    [POWERUP_TYPES.MULTIPLIER]: {
+      color:       '#ff6ef7',
+      glowColor:   'rgba(255, 110, 247, 0.5)',
+      label:       'x2',
+      icon:        '×2',
+      duration:    8,       // seconds
+      bgColor:     '#3a0038',
+    },
+    [POWERUP_TYPES.BONUS]: {
+      color:       '#aaff66',
+      glowColor:   'rgba(170, 255, 102, 0.5)',
+      label:       '+5',
+      icon:        '+5',
+      duration:    0,       // instant
+      bgColor:     '#1a3a00',
+    },
+  });
+
+  const POWERUP_SPAWN_INTERVAL_MIN = 8;   // seconds between spawns (min)
+  const POWERUP_SPAWN_INTERVAL_MAX = 15;  // seconds between spawns (max)
+  const POWERUP_RADIUS = 13;              // collision / draw radius
 
   const BIRD_SKINS = Object.freeze([
     {
@@ -153,11 +203,12 @@
   ]);
 
   const RANKS = Object.freeze([
-    { minScore: 100, id: 'master', name: 'Master' },
-    { minScore: 50, id: 'expert', name: 'Expert' },
-    { minScore: 25, id: 'skilled', name: 'Skilled' },
-    { minScore: 10, id: 'rookie', name: 'Rookie' },
-    { minScore: 0, id: 'beginner', name: 'Beginner' },
+    { minScore: 400, id: 'legend',  name: 'Legend'  },
+    { minScore: 250, id: 'master',  name: 'Master'  },
+    { minScore: 100, id: 'expert',  name: 'Expert'  },
+    { minScore: 50,  id: 'skilled', name: 'Skilled' },
+    { minScore: 10,  id: 'rookie',  name: 'Rookie'  },
+    { minScore: 0,   id: 'beginner',name: 'Beginner'},
   ]);
 
   // ============================================================================
@@ -328,6 +379,166 @@
       capR: '#440600', capDark: '#280200',
       pipeShine: 'rgba(255, 140, 60, 0.22)',
       envParticleType: 'embers',
+    },
+    {
+      level: 6,
+      minScore: 150,
+      unlockScore: 150,
+      name: 'Ocean Adventure',
+      speedBoost: 75,      // +75 px/s over Level 1
+      skyStops: [
+        [0,    '#0a3d5c'],
+        [0.4,  '#1a6ea8'],
+        [0.75, '#3aa4d8'],
+        [1,    '#7dd3f0'],
+      ],
+      sunColor: 'rgba(255, 240, 180, 0.9)',
+      sunGlow: 'rgba(255, 220, 100, 0)',
+      sunX: 310, sunY: 85,
+      showClouds: true,
+      hillFar: '#1a567a',
+      hillNear: '#2a7aa8',
+      groundSoilTop: '#2a5570',
+      groundSoilBot: '#1a3848',
+      groundTopStrip: '#3a85b8',
+      groundPattern: '#5aa5d8',
+      groundEdge: '#2a6590',
+      groundBorder: '#1a4560',
+      groundPebble: 'rgba(100, 150, 180, 0.35)',
+      pipeL: '#1a608a', pipeHi: '#5ab8e8', pipeMid: '#3a90c8',
+      pipeR: '#1a4868', pipeDark: '#0a3050', pipeOutline: '#082030',
+      capL: '#2a709a', capHi: '#6ac8f8', capMid: '#4aa0d8',
+      capR: '#1a5878', capDark: '#0a3850',
+      pipeShine: 'rgba(180, 230, 255, 0.35)',
+      envParticleType: 'bubbles',
+    },
+    {
+      level: 7,
+      minScore: 200,
+      unlockScore: 200,
+      name: 'Enchanted Forest',
+      speedBoost: 90,      // +90 px/s over Level 1
+      skyStops: [
+        [0,    '#1a2838'],
+        [0.4,  '#2a4858'],
+        [0.75, '#5a8878'],
+        [1,    '#8ac898'],
+      ],
+      sunColor: 'rgba(180, 255, 180, 0.7)',
+      sunGlow: 'rgba(120, 255, 120, 0)',
+      sunX: 90, sunY: 95,
+      showClouds: false,
+      hillFar: '#3a5848',
+      hillNear: '#5a8868',
+      groundSoilTop: '#3a5040',
+      groundSoilBot: '#2a3828',
+      groundTopStrip: '#4a7850',
+      groundPattern: '#6aa870',
+      groundEdge: '#3a5840',
+      groundBorder: '#2a3820',
+      groundPebble: 'rgba(80, 120, 80, 0.4)',
+      pipeL: '#2a5838', pipeHi: '#6ac878', pipeMid: '#4a9858',
+      pipeR: '#1a4028', pipeDark: '#0a2818', pipeOutline: '#051810',
+      capL: '#3a6848', capHi: '#7ad888', capMid: '#5aa868',
+      capR: '#2a5038', capDark: '#1a3020',
+      pipeShine: 'rgba(180, 255, 180, 0.3)',
+      envParticleType: 'fireflies',
+    },
+    {
+      level: 8,
+      minScore: 250,
+      unlockScore: 250,
+      name: 'Cosmic Galaxy',
+      speedBoost: 105,     // +105 px/s over Level 1
+      skyStops: [
+        [0,    '#000510'],
+        [0.3,  '#0a0a28'],
+        [0.65, '#1a1548'],
+        [1,    '#2a1a58'],
+      ],
+      sunColor: 'rgba(255, 200, 255, 0.85)',
+      sunGlow: 'rgba(200, 100, 255, 0)',
+      sunX: 280, sunY: 70,
+      showClouds: false,
+      hillFar: '#0a0520',
+      hillNear: '#05000a',
+      groundSoilTop: '#0a0518',
+      groundSoilBot: '#050008',
+      groundTopStrip: '#1a0a38',
+      groundPattern: '#2a1558',
+      groundEdge: '#0a0528',
+      groundBorder: '#050010',
+      groundPebble: 'rgba(120, 80, 180, 0.35)',
+      pipeL: '#1a0a38', pipeHi: '#8a60d8', pipeMid: '#5a30a8',
+      pipeR: '#0a0520', pipeDark: '#050010', pipeOutline: '#020008',
+      capL: '#2a1548', capHi: '#9a70e8', capMid: '#6a40b8',
+      capR: '#1a0a30', capDark: '#0a0518',
+      pipeShine: 'rgba(200, 150, 255, 0.28)',
+      envParticleType: 'nebula',
+    },
+    {
+      level: 9,
+      minScore: 300,
+      unlockScore: 300,
+      name: 'Desert Kingdom',
+      speedBoost: 120,     // +120 px/s over Level 1
+      skyStops: [
+        [0,    '#d87820'],
+        [0.4,  '#f8a840'],
+        [0.75, '#fcc870'],
+        [1,    '#ffe8a8'],
+      ],
+      sunColor: 'rgba(255, 240, 180, 0.95)',
+      sunGlow: 'rgba(255, 200, 80, 0)',
+      sunX: 300, sunY: 60,
+      showClouds: false,
+      hillFar: '#c88820',
+      hillNear: '#e8a838',
+      groundSoilTop: '#c89040',
+      groundSoilBot: '#98682a',
+      groundTopStrip: '#d8a850',
+      groundPattern: '#f8c878',
+      groundEdge: '#a87830',
+      groundBorder: '#785820',
+      groundPebble: 'rgba(180, 140, 80, 0.4)',
+      pipeL: '#a87028', pipeHi: '#f8c870', pipeMid: '#d8a848',
+      pipeR: '#886020', pipeDark: '#604018', pipeOutline: '#402810',
+      capL: '#b88038', capHi: '#ffd888', capMid: '#e8b858',
+      capR: '#987028', capDark: '#684818',
+      pipeShine: 'rgba(255, 240, 180, 0.3)',
+      envParticleType: 'sand',
+    },
+    {
+      level: 10,
+      minScore: 400,
+      unlockScore: 400,
+      name: 'Sky Kingdom',
+      speedBoost: 135,     // +135 px/s over Level 1
+      skyStops: [
+        [0,    '#c8e8ff'],
+        [0.4,  '#e8f4ff'],
+        [0.75, '#f8fcff'],
+        [1,    '#ffffff'],
+      ],
+      sunColor: 'rgba(255, 250, 220, 0.95)',
+      sunGlow: 'rgba(255, 240, 180, 0)',
+      sunX: 70, sunY: 80,
+      showClouds: true,
+      hillFar: '#d8e8f8',
+      hillNear: '#e8f4ff',
+      groundSoilTop: '#e8f0f8',
+      groundSoilBot: '#c8d8e8',
+      groundTopStrip: '#f0f8ff',
+      groundPattern: '#ffffff',
+      groundEdge: '#d8e8f8',
+      groundBorder: '#b8c8d8',
+      groundPebble: 'rgba(200, 220, 240, 0.35)',
+      pipeL: '#c8d8f8', pipeHi: '#ffffff', pipeMid: '#e8f4ff',
+      pipeR: '#a8c8e8', pipeDark: '#88a8c8', pipeOutline: '#6888a8',
+      capL: '#d8e8ff', capHi: '#ffffff', capMid: '#f0f8ff',
+      capR: '#b8d8f8', capDark: '#98b8d8',
+      pipeShine: 'rgba(255, 255, 255, 0.5)',
+      envParticleType: 'clouds',
     },
   ]);
 
@@ -723,6 +934,14 @@
     levelTransitionName: '',
     levelTransitionNum: 1,
     bgBlendAlpha: 0,
+    // Power-ups (active effects)
+    shieldActive: false,
+    slowMoActive: false,
+    slowMoTimer: 0,
+    multiplierActive: false,
+    multiplierTimer: 0,
+    // Power-up spawn timer
+    nextPowerupIn: POWERUP_SPAWN_INTERVAL_MIN + Math.random() * (POWERUP_SPAWN_INTERVAL_MAX - POWERUP_SPAWN_INTERVAL_MIN),
   };
 
   const bird = {
@@ -738,6 +957,7 @@
   const pipes = [];
   const particles = [];
   const envParticles = []; // Environmental: snow, stars, embers, glow
+  const powerups = [];     // Active collectible power-ups on screen
 
   const clouds = [
     { x: 45, y: 88, scale: 1.0, speed: 14 },
@@ -763,10 +983,11 @@
 
   function getCurrentPipeSpeed() {
     const boost = state.currentLevel ? state.currentLevel.speedBoost : 0;
-    return Math.min(
+    const base = Math.min(
       DIFFICULTY.MAX_SPEED,
       DIFFICULTY.BASE_SPEED + boost + state.score * DIFFICULTY.SPEED_STEP
     );
+    return state.slowMoActive ? base * 0.4 : base;
   }
 
   function getCurrentPipeGap() {
@@ -871,6 +1092,216 @@
         particles.splice(i, 1);
       }
     }
+  }
+
+  // ============================================================================
+  // Power-Up System
+  // ============================================================================
+
+  function spawnPowerup() {
+    const types = [
+      POWERUP_TYPES.SHIELD,
+      POWERUP_TYPES.SLOW_MO,
+      POWERUP_TYPES.MULTIPLIER,
+      POWERUP_TYPES.BONUS,
+    ];
+    const type = types[Math.floor(Math.random() * types.length)];
+
+    // Safe Y position within playable area
+    const minY = 80;
+    const maxY = PLAYABLE_HEIGHT - 80;
+    const y = minY + Math.random() * (maxY - minY);
+
+    powerups.push({
+      type,
+      x: LOGICAL_WIDTH + 50,
+      y,
+      collected: false,
+    });
+  }
+
+  function updatePowerups(dt, speed) {
+    // Countdown spawn timer
+    if (state.mode === GAME_STATE.PLAYING) {
+      state.nextPowerupIn -= dt;
+      if (state.nextPowerupIn <= 0) {
+        spawnPowerup();
+        state.nextPowerupIn = POWERUP_SPAWN_INTERVAL_MIN + Math.random() * (POWERUP_SPAWN_INTERVAL_MAX - POWERUP_SPAWN_INTERVAL_MIN);
+      }
+    }
+
+    // Update power-up positions
+    for (let i = powerups.length - 1; i >= 0; i -= 1) {
+      const pu = powerups[i];
+      pu.x -= speed * dt;
+
+      // Check collection
+      if (!pu.collected) {
+        const dx = pu.x - bird.x;
+        const dy = pu.y - bird.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < POWERUP_RADIUS + 14) {
+          pu.collected = true;
+          collectPowerup(pu.type);
+        }
+      }
+
+      // Remove off-screen
+      if (pu.x < -50) {
+        powerups.splice(i, 1);
+      }
+    }
+
+    // Update active power-up timers
+    if (state.slowMoActive) {
+      state.slowMoTimer -= dt;
+      if (state.slowMoTimer <= 0) {
+        state.slowMoActive = false;
+        state.slowMoTimer = 0;
+      }
+    }
+
+    if (state.multiplierActive) {
+      state.multiplierTimer -= dt;
+      if (state.multiplierTimer <= 0) {
+        state.multiplierActive = false;
+        state.multiplierTimer = 0;
+      }
+    }
+  }
+
+  function collectPowerup(type) {
+    sound.playUnlock();
+    vibration.vibrateUnlock();
+
+    switch (type) {
+      case POWERUP_TYPES.SHIELD:
+        state.shieldActive = true;
+        break;
+
+      case POWERUP_TYPES.SLOW_MO:
+        state.slowMoActive = true;
+        state.slowMoTimer = POWERUP_CONFIG[type].duration;
+        break;
+
+      case POWERUP_TYPES.MULTIPLIER:
+        state.multiplierActive = true;
+        state.multiplierTimer = POWERUP_CONFIG[type].duration;
+        break;
+
+      case POWERUP_TYPES.BONUS:
+        // Grant +5 points instantly
+        for (let i = 0; i < 5; i += 1) {
+          incrementScore();
+        }
+        break;
+    }
+
+    // Spawn collection particles
+    for (let i = 0; i < 8; i += 1) {
+      const angle = (Math.PI * 2 * i) / 8;
+      const speed = 60 + Math.random() * 40;
+      particles.push({
+        x: bird.x,
+        y: bird.y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 30,
+        radius: 2 + Math.random() * 1.5,
+        life: 0.4,
+        maxLife: 0.4,
+        color: POWERUP_CONFIG[type].color,
+      });
+    }
+  }
+
+  function drawPowerups() {
+    for (let i = 0; i < powerups.length; i += 1) {
+      const pu = powerups[i];
+      if (pu.collected) continue;
+
+      const cfg = POWERUP_CONFIG[pu.type];
+      const pulse = 0.9 + Math.sin(state.elapsed * 6) * 0.1;
+
+      // Outer glow
+      const glow = ctx.createRadialGradient(pu.x, pu.y, 0, pu.x, pu.y, POWERUP_RADIUS * 2.2);
+      glow.addColorStop(0, cfg.glowColor);
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(pu.x, pu.y, POWERUP_RADIUS * 2.2 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Core circle
+      ctx.fillStyle = cfg.bgColor;
+      ctx.beginPath();
+      ctx.arc(pu.x, pu.y, POWERUP_RADIUS, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Icon border
+      ctx.strokeStyle = cfg.color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(pu.x, pu.y, POWERUP_RADIUS, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Icon text
+      ctx.fillStyle = cfg.color;
+      ctx.font = '900 11px "Trebuchet MS", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cfg.icon, pu.x, pu.y);
+    }
+  }
+
+  function drawPowerupHUD() {
+    const indicators = [];
+    if (state.shieldActive) indicators.push({ cfg: POWERUP_CONFIG[POWERUP_TYPES.SHIELD], time: null });
+    if (state.slowMoActive) indicators.push({ cfg: POWERUP_CONFIG[POWERUP_TYPES.SLOW_MO], time: state.slowMoTimer });
+    if (state.multiplierActive) indicators.push({ cfg: POWERUP_CONFIG[POWERUP_TYPES.MULTIPLIER], time: state.multiplierTimer });
+
+    if (indicators.length === 0) return;
+
+    const startX = 16;
+    const startY = PLAYABLE_HEIGHT + 10;
+    const spacing = 70;
+
+    for (let i = 0; i < indicators.length; i += 1) {
+      const { cfg, time } = indicators[i];
+      const x = startX + i * spacing;
+      const y = startY;
+
+      // Background panel
+      ctx.fillStyle = 'rgba(10, 20, 36, 0.7)';
+      traceRoundedRect(ctx, x, y, 64, 24, 8);
+      ctx.fill();
+
+      // Icon
+      ctx.fillStyle = cfg.color;
+      ctx.font = '900 10px "Trebuchet MS", system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cfg.icon, x + 6, y + 12);
+
+      // Label or timer
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 9px "Trebuchet MS", system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      if (time !== null) {
+        ctx.fillText(Math.ceil(time) + 's', x + 58, y + 12);
+      } else {
+        ctx.fillText(cfg.label, x + 58, y + 12);
+      }
+    }
+  }
+
+  function resetPowerups() {
+    powerups.length = 0;
+    state.shieldActive = false;
+    state.slowMoActive = false;
+    state.slowMoTimer = 0;
+    state.multiplierActive = false;
+    state.multiplierTimer = 0;
+    state.nextPowerupIn = POWERUP_SPAWN_INTERVAL_MIN + Math.random() * (POWERUP_SPAWN_INTERVAL_MAX - POWERUP_SPAWN_INTERVAL_MIN);
   }
 
   // ============================================================================
@@ -1131,6 +1562,7 @@
     state.shakeTime = 0;
     pipes.length = 0;
     particles.length = 0;
+    resetPowerups();
     hideUnlockToast();
 
     bird.x = PHYSICS.BIRD_X;
@@ -1404,7 +1836,8 @@
   // ============================================================================
 
   function incrementScore() {
-    state.score += 1;
+    const points = state.multiplierActive ? 2 : 1;
+    state.score += points;
     liveScoreEl.textContent = String(state.score);
 
     liveScoreEl.classList.remove('bump');
@@ -1458,8 +1891,7 @@
 
     pipes.length = 0;
     particles.length = 0;
-
-    bird.x = PHYSICS.BIRD_X;
+    resetPowerups();
     bird.y = PHYSICS.BIRD_START_Y;
     bird.vy = PHYSICS.INITIAL_HOP;
     bird.rotation = -0.2;
@@ -1607,9 +2039,19 @@
       bird.wingPhase += dt * (10 + bird.flapBoost * 16);
 
       updatePipes(dt, speed);
+      updatePowerups(dt, speed);
 
       if (checkCollisions()) {
-        triggerGameOver();
+        if (state.shieldActive) {
+          // Shield absorbs the hit
+          state.shieldActive = false;
+          state.flashAlpha = 0.3;
+          vibration.vibrateMilestone();
+          // Push bird up slightly to escape the pipe
+          bird.vy = PHYSICS.FLAP_VELOCITY * 0.6;
+        } else {
+          triggerGameOver();
+        }
       }
       return;
     }
@@ -1702,6 +2144,73 @@
           color: Math.random() < 0.5 ? 'rgba(255,180,80,' : 'rgba(255,120,60,',
         });
       }
+    } else if (type === 'bubbles') {
+      // Ocean bubbles rising up
+      for (let i = 0; i < 22; i += 1) {
+        envParticles.push({
+          type: 'bubble',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: PLAYABLE_HEIGHT * (0.3 + Math.random() * 0.7),
+          r: 1.5 + Math.random() * 3,
+          speed: 20 + Math.random() * 30,
+          drift: (Math.random() - 0.5) * 10,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    } else if (type === 'fireflies') {
+      // Enchanted Forest fireflies
+      for (let i = 0; i < 20; i += 1) {
+        envParticles.push({
+          type: 'firefly',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: PLAYABLE_HEIGHT * (0.2 + Math.random() * 0.65),
+          r: 1.5 + Math.random() * 2,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.5) * 18,
+          phase: Math.random() * Math.PI * 2,
+          speed: 2 + Math.random() * 2.5,
+          color: Math.random() < 0.5 ? '#aaff66' : '#66ffaa',
+        });
+      }
+    } else if (type === 'nebula') {
+      // Cosmic Galaxy: colorful nebula dots + extra stars
+      for (let i = 0; i < 60; i += 1) {
+        const colors = ['#ff66aa', '#aa66ff', '#6688ff', '#66ffcc'];
+        envParticles.push({
+          type: 'star',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: Math.random() * PLAYABLE_HEIGHT * 0.85,
+          r: 0.5 + Math.random() * 2.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.6 + Math.random() * 1.5,
+          color: i < 45 ? '#ffffee' : colors[Math.floor(Math.random() * colors.length)],
+        });
+      }
+    } else if (type === 'sand') {
+      // Desert: sand particles blowing left
+      for (let i = 0; i < 35; i += 1) {
+        envParticles.push({
+          type: 'sand',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: PLAYABLE_HEIGHT * (0.5 + Math.random() * 0.5),
+          r: 1 + Math.random() * 1.5,
+          speed: 50 + Math.random() * 60,
+          drift: (Math.random() - 0.5) * 15,
+          alpha: 0.3 + Math.random() * 0.5,
+        });
+      }
+    } else if (type === 'clouds') {
+      // Sky Kingdom: fluffy mini cloud puffs drifting right-to-left
+      for (let i = 0; i < 12; i += 1) {
+        envParticles.push({
+          type: 'minicloud',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: PLAYABLE_HEIGHT * (0.05 + Math.random() * 0.55),
+          scale: 0.3 + Math.random() * 0.4,
+          speed: 8 + Math.random() * 12,
+          alpha: 0.4 + Math.random() * 0.4,
+        });
+      }
     }
   }
 
@@ -1754,6 +2263,44 @@
           p.life = p.maxLife;
           p.vx = 4 + Math.random() * 12;
         }
+      } else if (p.type === 'bubble') {
+        p.x -= speed * 0.04 * dt + p.drift * dt * 0.3;
+        p.y -= p.speed * dt;
+        p.phase += dt * 2.5;
+        p.x += Math.sin(p.phase) * 0.6;
+        if (p.y < -8) {
+          p.y = PLAYABLE_HEIGHT + 8;
+          p.x = Math.random() * LOGICAL_WIDTH;
+        }
+        if (p.x < -8) p.x = LOGICAL_WIDTH + 8;
+      } else if (p.type === 'firefly') {
+        p.phase += p.speed * dt;
+        p.x += p.vx * dt - speed * 0.03 * dt;
+        p.y += p.vy * dt;
+        p.vx += (Math.random() - 0.5) * 20 * dt;
+        p.vy += (Math.random() - 0.5) * 20 * dt;
+        // Clamp velocity
+        const maxV = 25;
+        p.vx = Math.max(-maxV, Math.min(maxV, p.vx));
+        p.vy = Math.max(-maxV, Math.min(maxV, p.vy));
+        // Wrap around
+        if (p.x < -10) p.x = LOGICAL_WIDTH + 10;
+        if (p.x > LOGICAL_WIDTH + 10) p.x = -10;
+        if (p.y < 0) p.y = PLAYABLE_HEIGHT;
+        if (p.y > PLAYABLE_HEIGHT) p.y = 0;
+      } else if (p.type === 'sand') {
+        p.x -= p.speed * dt;
+        p.y += p.drift * dt * 0.5;
+        if (p.x < -8) {
+          p.x = LOGICAL_WIDTH + 8;
+          p.y = PLAYABLE_HEIGHT * (0.5 + Math.random() * 0.5);
+        }
+      } else if (p.type === 'minicloud') {
+        p.x -= p.speed * dt;
+        if (p.x < -60) {
+          p.x = LOGICAL_WIDTH + 60;
+          p.y = PLAYABLE_HEIGHT * (0.05 + Math.random() * 0.55);
+        }
       }
     }
   }
@@ -1778,7 +2325,7 @@
         const twinkle = 0.5 + 0.5 * Math.sin(p.phase);
         ctx.save();
         ctx.globalAlpha = 0.35 + twinkle * 0.65;
-        ctx.fillStyle = '#ffffee';
+        ctx.fillStyle = p.color || '#ffffee';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * (0.7 + twinkle * 0.5), 0, Math.PI * 2);
         ctx.fill();
@@ -1802,6 +2349,55 @@
         ctx.fillStyle = p.color + '0.6)';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'bubble') {
+        const alpha = 0.25 + 0.2 * Math.sin(state.elapsed * 2 + i);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = 'rgba(180, 230, 255, 0.9)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.stroke();
+        // Bubble highlight
+        ctx.fillStyle = 'rgba(220, 245, 255, 0.4)';
+        ctx.beginPath();
+        ctx.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'firefly') {
+        const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(p.phase));
+        ctx.save();
+        ctx.globalAlpha = twinkle;
+        const ffGlow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+        ffGlow.addColorStop(0, p.color);
+        ffGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = ffGlow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'sand') {
+        ctx.save();
+        ctx.globalAlpha = p.alpha * 0.6;
+        ctx.fillStyle = '#e8c870';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r * 1.6, p.r * 0.7, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'minicloud') {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.scale(p.scale, p.scale);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.beginPath();
+        ctx.arc(-20, 6, 14, 0, Math.PI * 2);
+        ctx.arc(-2, -1, 18, 0, Math.PI * 2);
+        ctx.arc(16, 4, 14, 0, Math.PI * 2);
+        ctx.arc(30, 8, 10, 0, Math.PI * 2);
+        ctx.fillRect(-22, 5, 54, 14);
         ctx.fill();
         ctx.restore();
       }
@@ -1868,11 +2464,16 @@
     traceRoundedRect(ctx, cx - w / 2, cy - h / 2, w, h, 16);
     ctx.fill();
 
-    // Border glow  
-    const glowColor = state.currentLevel.level === 5 ? '#ff6020'
-      : state.currentLevel.level === 4 ? '#a070ff'
-      : state.currentLevel.level === 3 ? '#80ddff'
-      : state.currentLevel.level === 2 ? '#ff9050'
+    // Border glow
+    const glowColor = state.currentLevel.level >= 10 ? '#c8e8ff'
+      : state.currentLevel.level === 9  ? '#ffd060'
+      : state.currentLevel.level === 8  ? '#c060ff'
+      : state.currentLevel.level === 7  ? '#60e880'
+      : state.currentLevel.level === 6  ? '#40c8ff'
+      : state.currentLevel.level === 5  ? '#ff6020'
+      : state.currentLevel.level === 4  ? '#a070ff'
+      : state.currentLevel.level === 3  ? '#80ddff'
+      : state.currentLevel.level === 2  ? '#ff9050'
       : '#80e040';
     ctx.strokeStyle = glowColor;
     ctx.lineWidth = 2;
@@ -2103,6 +2704,235 @@
     }
   }
 
+  // Ocean floor coral/seaweed for Ocean Adventure
+  function drawOceanFloor(baseY) {
+    // Underwater glow at horizon
+    const horizonGlow = ctx.createLinearGradient(0, baseY - 80, 0, baseY);
+    horizonGlow.addColorStop(0, 'rgba(30, 120, 200, 0)');
+    horizonGlow.addColorStop(1, 'rgba(10, 60, 120, 0.4)');
+    ctx.fillStyle = horizonGlow;
+    ctx.fillRect(0, baseY - 80, LOGICAL_WIDTH, 80);
+
+    // Coral formations
+    const corals = [
+      { x: 30,  h: 40, w: 18, color: '#ff6080' },
+      { x: 80,  h: 55, w: 14, color: '#ff8040' },
+      { x: 140, h: 35, w: 20, color: '#ff5090' },
+      { x: 200, h: 48, w: 16, color: '#ff6060' },
+      { x: 260, h: 42, w: 18, color: '#ff4080' },
+      { x: 320, h: 50, w: 15, color: '#ff7050' },
+      { x: 370, h: 38, w: 20, color: '#ff5070' },
+    ];
+    const off = state.cityOffset % LOGICAL_WIDTH;
+    for (let ci = 0; ci < corals.length; ci += 1) {
+      const c = corals[ci];
+      const cx = ((c.x - off) + LOGICAL_WIDTH * 2) % LOGICAL_WIDTH;
+      ctx.fillStyle = c.color;
+      // Coral trunk
+      ctx.beginPath();
+      ctx.moveTo(cx - c.w / 2, baseY);
+      ctx.lineTo(cx - c.w / 2 + 3, baseY - c.h * 0.6);
+      ctx.lineTo(cx, baseY - c.h);
+      ctx.lineTo(cx + c.w / 2 - 3, baseY - c.h * 0.6);
+      ctx.lineTo(cx + c.w / 2, baseY);
+      ctx.closePath();
+      ctx.fill();
+      // Coral top
+      ctx.beginPath();
+      ctx.arc(cx, baseY - c.h, c.w * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Seaweed
+    ctx.strokeStyle = '#3a9a50';
+    ctx.lineWidth = 3;
+    for (let sx = 10 - (off % 40); sx < LOGICAL_WIDTH + 40; sx += 40) {
+      const h = 30 + Math.sin(sx * 0.1) * 10;
+      ctx.beginPath();
+      ctx.moveTo(sx, baseY);
+      for (let sy = 0; sy < h; sy += 6) {
+        ctx.quadraticCurveTo(sx + Math.sin((state.elapsed + sy * 0.1) * 2.5) * 8, baseY - sy - 3, sx, baseY - sy - 6);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // Twisted magical trees for Enchanted Forest
+  function drawEnchantedTrees(baseY) {
+    const off = state.cityOffset % LOGICAL_WIDTH;
+    const trees = [
+      { x: 20,  h: 140, w: 12 },
+      { x: 90,  h: 110, w: 10 },
+      { x: 160, h: 160, w: 14 },
+      { x: 240, h: 130, w: 11 },
+      { x: 310, h: 150, w: 13 },
+      { x: 380, h: 120, w: 10 },
+    ];
+
+    for (let ti = 0; ti < trees.length; ti += 1) {
+      const t = trees[ti];
+      const tx = ((t.x - off * 0.6) + LOGICAL_WIDTH * 2) % LOGICAL_WIDTH;
+
+      // Trunk
+      ctx.fillStyle = '#1a3828';
+      ctx.fillRect(tx - t.w / 2, baseY - t.h, t.w, t.h);
+
+      // Canopy
+      const canopyGrad = ctx.createRadialGradient(tx, baseY - t.h, 0, tx, baseY - t.h, t.h * 0.5);
+      canopyGrad.addColorStop(0, 'rgba(80, 180, 80, 0.85)');
+      canopyGrad.addColorStop(0.6, 'rgba(40, 120, 60, 0.7)');
+      canopyGrad.addColorStop(1, 'rgba(20, 60, 30, 0)');
+      ctx.fillStyle = canopyGrad;
+      ctx.beginPath();
+      ctx.arc(tx, baseY - t.h, t.h * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Magical glow
+      const glowAlpha = 0.3 + 0.2 * Math.sin(state.elapsed * 2 + ti);
+      ctx.fillStyle = `rgba(100, 255, 120, ${glowAlpha})`;
+      ctx.beginPath();
+      ctx.arc(tx, baseY - t.h, t.h * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Galaxy nebula clouds for Cosmic Galaxy
+  function drawGalaxyNebula(baseY) {
+    // Distant galaxy clouds
+    const nebulae = [
+      { x: 60,  y: baseY * 0.2, r: 80,  color: 'rgba(100, 40, 160,' },
+      { x: 250, y: baseY * 0.35, r: 65, color: 'rgba(40, 60, 180,'  },
+      { x: 350, y: baseY * 0.15, r: 55, color: 'rgba(160, 40, 120,' },
+    ];
+
+    const off = state.cityOffset * 0.08;
+    for (let ni = 0; ni < nebulae.length; ni += 1) {
+      const n = nebulae[ni];
+      const nx = ((n.x - off) + LOGICAL_WIDTH * 2) % LOGICAL_WIDTH;
+      const nebGlow = ctx.createRadialGradient(nx, n.y, 0, nx, n.y, n.r);
+      nebGlow.addColorStop(0, n.color + '0.18)');
+      nebGlow.addColorStop(0.5, n.color + '0.09)');
+      nebGlow.addColorStop(1, n.color + '0)');
+      ctx.fillStyle = nebGlow;
+      ctx.beginPath();
+      ctx.ellipse(nx, n.y, n.r, n.r * 0.55, ni * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Desert dunes for Desert Kingdom
+  function drawDesertDunes(baseY) {
+    const off = state.cityOffset % LOGICAL_WIDTH;
+
+    // Far dunes
+    ctx.fillStyle = '#d8a030';
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.quadraticCurveTo(80,  baseY - 72, 170, baseY - 20);
+    ctx.quadraticCurveTo(260, baseY - 85, 350, baseY - 18);
+    ctx.quadraticCurveTo(410, baseY - 60, 450, baseY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Near dunes
+    ctx.save();
+    ctx.translate(-off, 0);
+    ctx.fillStyle = '#e8b848';
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.quadraticCurveTo(55,  baseY - 52, 120, baseY - 10);
+    ctx.quadraticCurveTo(195, baseY - 65, 270, baseY - 8);
+    ctx.quadraticCurveTo(335, baseY - 48, 400, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(LOGICAL_WIDTH - off, 0);
+    ctx.fillStyle = '#e8b848';
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.quadraticCurveTo(55,  baseY - 52, 120, baseY - 10);
+    ctx.quadraticCurveTo(195, baseY - 65, 270, baseY - 8);
+    ctx.quadraticCurveTo(335, baseY - 48, 400, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Pyramid silhouettes
+    const pyramids = [
+      { x: 40,  h: 120, w: 100 },
+      { x: 240, h: 100, w: 85  },
+      { x: 360, h: 80,  w: 70  },
+    ];
+    for (let pi = 0; pi < pyramids.length; pi += 1) {
+      const p = pyramids[pi];
+      const px = ((p.x - off * 0.4) + LOGICAL_WIDTH * 2) % LOGICAL_WIDTH;
+      ctx.fillStyle = '#c08020';
+      ctx.beginPath();
+      ctx.moveTo(px, baseY - 30);
+      ctx.lineTo(px + p.w / 2, baseY - p.h);
+      ctx.lineTo(px + p.w, baseY - 30);
+      ctx.closePath();
+      ctx.fill();
+      // Pyramid shading
+      ctx.fillStyle = 'rgba(0,0,0,0.15)';
+      ctx.beginPath();
+      ctx.moveTo(px + p.w / 2, baseY - p.h);
+      ctx.lineTo(px + p.w, baseY - 30);
+      ctx.lineTo(px + p.w / 2, baseY - 30);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Floating castle platforms for Sky Kingdom
+  function drawSkyKingdomCastles(baseY) {
+    const off = state.cityOffset * 0.5;
+    const castles = [
+      { x: 30,  y: baseY * 0.55, w: 70, h: 25 },
+      { x: 170, y: baseY * 0.45, w: 55, h: 20 },
+      { x: 290, y: baseY * 0.60, w: 65, h: 22 },
+      { x: 390, y: baseY * 0.50, w: 50, h: 18 },
+    ];
+
+    for (let ci = 0; ci < castles.length; ci += 1) {
+      const c = castles[ci];
+      const cx = ((c.x - off) + LOGICAL_WIDTH * 2) % LOGICAL_WIDTH;
+
+      // Cloud base of castle
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.beginPath();
+      ctx.ellipse(cx + c.w * 0.5, c.y + c.h, c.w * 0.6, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Castle platform
+      ctx.fillStyle = '#d8e8f8';
+      ctx.fillRect(cx, c.y, c.w, c.h);
+
+      // Battlements
+      ctx.fillStyle = '#c8d8f0';
+      const batW = 8;
+      const batCount = Math.floor(c.w / (batW * 2 - 2));
+      for (let bi = 0; bi < batCount; bi += 1) {
+        ctx.fillRect(cx + bi * (batW * 2 - 2), c.y - 8, batW, 8);
+      }
+
+      // Tower
+      ctx.fillStyle = '#e0eeff';
+      const towerX = cx + c.w * 0.4;
+      ctx.fillRect(towerX, c.y - 28, 16, 28);
+      // Turret top
+      ctx.fillStyle = '#7aa8d8';
+      ctx.beginPath();
+      ctx.moveTo(towerX - 2, c.y - 28);
+      ctx.lineTo(towerX + 8, c.y - 42);
+      ctx.lineTo(towerX + 18, c.y - 28);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
   function drawSkyAndHorizon() {
     const theme = state.currentLevel;
 
@@ -2134,6 +2964,16 @@
       drawNightCity(PLAYABLE_HEIGHT);
     } else if (theme.level === 5) {
       drawVolcanoes(PLAYABLE_HEIGHT);
+    } else if (theme.level === 6) {
+      drawOceanFloor(PLAYABLE_HEIGHT);
+    } else if (theme.level === 7) {
+      drawEnchantedTrees(PLAYABLE_HEIGHT);
+    } else if (theme.level === 8) {
+      drawGalaxyNebula(PLAYABLE_HEIGHT);
+    } else if (theme.level === 9) {
+      drawDesertDunes(PLAYABLE_HEIGHT);
+    } else if (theme.level === 10) {
+      drawSkyKingdomCastles(PLAYABLE_HEIGHT);
     } else {
       drawHillsForTheme(theme, PLAYABLE_HEIGHT);
     }
@@ -2189,6 +3029,64 @@
       ctx.fillStyle = glowGrad;
       ctx.fillRect(x - 4, y, w + 8, h);
       ctx.restore();
+    }
+
+    // Ocean pipe barnacles (level 6)
+    if (theme.level === 6 && h > 30) {
+      ctx.fillStyle = 'rgba(220, 240, 255, 0.4)';
+      for (let by = y + 15; by < y + h; by += 18) {
+        ctx.beginPath();
+        ctx.arc(x + 8, by, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x + w - 10, by + 7, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Enchanted Forest vines (level 7)
+    if (theme.level === 7 && h > 25) {
+      ctx.strokeStyle = 'rgba(60, 150, 70, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.3, y);
+      for (let vy = 0; vy < h; vy += 10) {
+        ctx.quadraticCurveTo(x + w * 0.3 + Math.sin((vy + state.elapsed * 100) * 0.08) * 4, y + vy + 5, x + w * 0.3, y + vy + 10);
+      }
+      ctx.stroke();
+    }
+
+    // Cosmic Galaxy starfield on pipes (level 8)
+    if (theme.level === 8 && h > 20) {
+      ctx.fillStyle = 'rgba(200, 150, 255, 0.3)';
+      for (let sy = y + 8; sy < y + h; sy += 15) {
+        ctx.beginPath();
+        ctx.arc(x + 12 + Math.sin(sy * 0.5) * 10, sy, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Desert Kingdom sand cracks (level 9)
+    if (theme.level === 9 && h > 25) {
+      ctx.strokeStyle = 'rgba(200, 140, 60, 0.4)';
+      ctx.lineWidth = 1;
+      for (let cy = y + 10; cy < y + h; cy += 22) {
+        ctx.beginPath();
+        ctx.moveTo(x + 10, cy);
+        ctx.lineTo(x + 20, cy + 6);
+        ctx.lineTo(x + 15, cy + 12);
+        ctx.stroke();
+      }
+    }
+
+    // Sky Kingdom cloud wisps (level 10)
+    if (theme.level === 10 && h > 30) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+      for (let cwy = y + 15; cwy < y + h; cwy += 25) {
+        ctx.beginPath();
+        ctx.ellipse(x + w * 0.5, cwy, 10, 4, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 
@@ -2562,6 +3460,27 @@
     });
   }
 
+  function drawShieldEffect() {
+    const pulse = 0.85 + Math.sin(state.elapsed * 8) * 0.15;
+    const r = 24 * pulse;
+
+    // Outer ring
+    const shieldGlow = ctx.createRadialGradient(bird.x, bird.y, r * 0.5, bird.x, bird.y, r * 1.6);
+    shieldGlow.addColorStop(0, 'rgba(0, 229, 255, 0.18)');
+    shieldGlow.addColorStop(1, 'rgba(0, 229, 255, 0)');
+    ctx.fillStyle = shieldGlow;
+    ctx.beginPath();
+    ctx.arc(bird.x, bird.y, r * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ring border
+    ctx.strokeStyle = `rgba(0, 229, 255, ${0.65 + Math.sin(state.elapsed * 8) * 0.35})`;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(bird.x, bird.y, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
   function render() {
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
 
@@ -2576,15 +3495,30 @@
     drawSkyAndHorizon();
     drawPipes();
     drawParticles();
+    if (state.mode === GAME_STATE.PLAYING) {
+      drawPowerups();
+    }
     drawGround();
     drawBird();
+
+    // Shield visual effect around bird
+    if (state.shieldActive && state.mode === GAME_STATE.PLAYING) {
+      drawShieldEffect();
+    }
 
     // Level-up banner drawn on top of everything (except flash)
     if (state.mode === GAME_STATE.PLAYING) {
       drawLevelTransitionBanner();
+      drawPowerupHUD();
     }
 
     ctx.restore();
+
+    // Slow-mo overlay tint
+    if (state.slowMoActive) {
+      ctx.fillStyle = 'rgba(255, 220, 50, 0.08)';
+      ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+    }
 
     if (state.flashAlpha > 0) {
       ctx.fillStyle = `rgba(255, 255, 255, ${state.flashAlpha})`;
