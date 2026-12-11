@@ -158,6 +158,176 @@
     { minScore: 0, id: 'beginner', name: 'Beginner' },
   ]);
 
+  // ============================================================================
+  // Level / Environment Themes
+  // ============================================================================
+
+  const LEVEL_THEMES = Object.freeze([
+    {
+      level: 1,
+      minScore: 0,
+      name: 'Green Valley',
+      // Sky gradient stops [position, color]
+      skyStops: [
+        [0,    '#3ca8d6'],
+        [0.55, '#6cd0e8'],
+        [1,    '#bceff7'],
+      ],
+      sunColor: 'rgba(255, 250, 210, 0.92)',
+      sunGlow: 'rgba(255, 245, 180, 0)',
+      sunX: 325, sunY: 86,
+      showClouds: true,
+      // Hill colors: [far, near]
+      hillFar: '#97dbe3',
+      hillNear: '#73c99b',
+      // Ground colors
+      groundSoilTop: '#ded195',
+      groundSoilBot: '#b89f58',
+      groundTopStrip: '#6ec93a',
+      groundPattern: '#8de254',
+      groundEdge: '#499923',
+      groundBorder: '#2c5c15',
+      groundPebble: 'rgba(130, 105, 52, 0.24)',
+      // Pipe colors: [shadeL, highlight, mid, shadeR, dark, outline, capShadeL, capHi, capMid, capR, capDark]
+      pipeL: '#4fa828', pipeHi: '#91e34b', pipeMid: '#70c934',
+      pipeR: '#449621', pipeDark: '#317516', pipeOutline: '#255213',
+      capL: '#58b72d', capHi: '#9ef058', capMid: '#76d138',
+      capR: '#479c22', capDark: '#307415',
+      pipeShine: 'rgba(255, 255, 255, 0.28)',
+      envParticleType: 'none',
+    },
+    {
+      level: 2,
+      minScore: 10,
+      name: 'Sunset Hills',
+      skyStops: [
+        [0,    '#1a0a2e'],
+        [0.22, '#6b2060'],
+        [0.52, '#d9622b'],
+        [0.78, '#f4a44a'],
+        [1,    '#fce07a'],
+      ],
+      sunColor: 'rgba(255, 200, 100, 0.95)',
+      sunGlow: 'rgba(255, 140, 50, 0)',
+      sunX: 300, sunY: 110,
+      showClouds: false,
+      hillFar: '#8b3a62',
+      hillNear: '#c05a2a',
+      groundSoilTop: '#7a3a18',
+      groundSoilBot: '#4a1e08',
+      groundTopStrip: '#a04820',
+      groundPattern: '#c06030',
+      groundEdge: '#7a3010',
+      groundBorder: '#3a1200',
+      groundPebble: 'rgba(80, 30, 10, 0.3)',
+      pipeL: '#9a4a10', pipeHi: '#e88038', pipeMid: '#c05a1a',
+      pipeR: '#7a3808', pipeDark: '#4a2008', pipeOutline: '#3a1800',
+      capL: '#b05a18', capHi: '#f09040', capMid: '#d06820',
+      capR: '#8a4010', capDark: '#502200',
+      pipeShine: 'rgba(255, 200, 150, 0.22)',
+      envParticleType: 'glow',
+    },
+    {
+      level: 3,
+      minScore: 25,
+      name: 'Frozen Kingdom',
+      skyStops: [
+        [0,    '#0d2b4a'],
+        [0.4,  '#1a5f8a'],
+        [0.75, '#8ed4f0'],
+        [1,    '#d6f0fb'],
+      ],
+      sunColor: 'rgba(220, 240, 255, 0.85)',
+      sunGlow: 'rgba(180, 220, 255, 0)',
+      sunX: 70, sunY: 70,
+      showClouds: false,
+      hillFar: '#b8dff0',
+      hillNear: '#dff4fc',
+      groundSoilTop: '#c8e8f8',
+      groundSoilBot: '#90c8e8',
+      groundTopStrip: '#e8f8ff',
+      groundPattern: '#ffffff',
+      groundEdge: '#c0ddf0',
+      groundBorder: '#8ab8d8',
+      groundPebble: 'rgba(180, 210, 240, 0.4)',
+      pipeL: '#3a8ab8', pipeHi: '#9adcf8', pipeMid: '#5aacd8',
+      pipeR: '#287098', pipeDark: '#1a4868', pipeOutline: '#103050',
+      capL: '#4a9ac8', capHi: '#b0eeff', capMid: '#70bce8',
+      capR: '#3480a8', capDark: '#1e5878',
+      pipeShine: 'rgba(220, 245, 255, 0.4)',
+      envParticleType: 'snow',
+    },
+    {
+      level: 4,
+      minScore: 50,
+      name: 'Midnight Sky',
+      skyStops: [
+        [0,    '#020814'],
+        [0.4,  '#0d1a3a'],
+        [0.75, '#1e1058'],
+        [1,    '#160838'],
+      ],
+      sunColor: 'rgba(240, 240, 180, 0.95)',
+      sunGlow: 'rgba(220, 220, 100, 0)',
+      sunX: 310, sunY: 72,
+      showClouds: false,
+      hillFar: '#1a0a40',
+      hillNear: '#0e0828',
+      groundSoilTop: '#12082a',
+      groundSoilBot: '#080418',
+      groundTopStrip: '#1e0c40',
+      groundPattern: '#280f50',
+      groundEdge: '#14083a',
+      groundBorder: '#080420',
+      groundPebble: 'rgba(80, 40, 120, 0.3)',
+      pipeL: '#5a1888', pipeHi: '#c060f8', pipeMid: '#8030c0',
+      pipeR: '#3c1060', pipeDark: '#220840', pipeOutline: '#100428',
+      capL: '#6a20a0', capHi: '#d070ff', capMid: '#9040d8',
+      capR: '#4a1878', capDark: '#280c50',
+      pipeShine: 'rgba(200, 160, 255, 0.28)',
+      envParticleType: 'stars',
+    },
+    {
+      level: 5,
+      minScore: 100,
+      name: 'Lava World',
+      skyStops: [
+        [0,    '#0a0000'],
+        [0.3,  '#3a0800'],
+        [0.65, '#8a1a00'],
+        [1,    '#d04000'],
+      ],
+      sunColor: 'rgba(255, 140, 20, 0.98)',
+      sunGlow: 'rgba(255, 60, 0, 0)',
+      sunX: 200, sunY: 100,
+      showClouds: false,
+      hillFar: '#3a0800',
+      hillNear: '#1a0400',
+      groundSoilTop: '#2a0800',
+      groundSoilBot: '#0e0200',
+      groundTopStrip: '#3a0c00',
+      groundPattern: '#601800',
+      groundEdge: '#1e0400',
+      groundBorder: '#0e0000',
+      groundPebble: 'rgba(180, 60, 0, 0.35)',
+      pipeL: '#5a0800', pipeHi: '#d04010', pipeMid: '#882000',
+      pipeR: '#3a0400', pipeDark: '#220200', pipeOutline: '#100000',
+      capL: '#6a0a00', capHi: '#e05020', capMid: '#a02800',
+      capR: '#440600', capDark: '#280200',
+      pipeShine: 'rgba(255, 140, 60, 0.22)',
+      envParticleType: 'embers',
+    },
+  ]);
+
+  function getLevelForScore(score) {
+    for (let i = LEVEL_THEMES.length - 1; i >= 0; i -= 1) {
+      if (score >= LEVEL_THEMES[i].minScore) {
+        return LEVEL_THEMES[i];
+      }
+    }
+    return LEVEL_THEMES[0];
+  }
+
   const RESTART_KEY_COOLDOWN_MS = 450;
   const INPUT_DEBOUNCE_MS = 45;
 
@@ -181,6 +351,9 @@
   const ctx = canvas.getContext('2d');
 
   const liveScoreEl = document.getElementById('live-score');
+  const levelPillEl = document.getElementById('level-pill');
+  const levelNumEl = document.getElementById('level-num');
+  const levelNameEl = document.getElementById('level-name');
   const soundToggleBtn = document.getElementById('sound-toggle');
   const iconSoundOn = soundToggleBtn.querySelector('.icon-sound-on');
   const iconSoundOff = soundToggleBtn.querySelector('.icon-sound-off');
@@ -511,6 +684,13 @@
     lastInputAt: 0,
     lastGapCenter: PLAYABLE_HEIGHT * 0.48,
     dpr: 1,
+    // Level / environment
+    currentLevel: LEVEL_THEMES[0],
+    prevLevel: LEVEL_THEMES[0],
+    levelTransition: 0,       // 0 = no transition; > 0 = seconds remaining to show banner
+    levelTransitionName: '',  // Name of the new level to display in banner
+    levelTransitionNum: 1,
+    bgBlendAlpha: 0,          // 0 = fully prevLevel bg; 1 = fully currentLevel bg
   };
 
   const bird = {
@@ -525,6 +705,7 @@
 
   const pipes = [];
   const particles = [];
+  const envParticles = []; // Environmental: snow, stars, embers, glow
 
   const clouds = [
     { x: 45, y: 88, scale: 1.0, speed: 14 },
@@ -889,6 +1070,7 @@
     soundToggleBtn.hidden = !showQuickSoundBtn;
 
     liveScoreEl.hidden = targetScreen !== SCREEN.GAME;
+    levelPillEl.hidden = targetScreen !== SCREEN.GAME;
 
     if (targetScreen === SCREEN.HOME) {
       syncHomeScreen();
@@ -1083,6 +1265,12 @@
     liveScoreEl.classList.add('bump');
     window.setTimeout(() => liveScoreEl.classList.remove('bump'), 140);
 
+    // Check for level progression
+    const newLevel = getLevelForScore(state.score);
+    if (newLevel.level !== state.currentLevel.level) {
+      triggerLevelTransition(newLevel);
+    }
+
     if (state.score > state.bestScore) {
       state.bestScore = state.score;
       state.isNewBest = true;
@@ -1109,6 +1297,16 @@
     state.flashAlpha = 0;
     state.shakeTime = 0;
     state.lastGapCenter = PLAYABLE_HEIGHT * 0.48;
+
+    // Reset to Level 1
+    state.currentLevel = LEVEL_THEMES[0];
+    state.prevLevel = LEVEL_THEMES[0];
+    state.levelTransition = 0;
+    state.bgBlendAlpha = 1;
+    levelNumEl.textContent = '1';
+    levelNameEl.textContent = LEVEL_THEMES[0].name;
+    levelPillEl.setAttribute('data-level', '1');
+    resetEnvParticles(LEVEL_THEMES[0]);
 
     pipes.length = 0;
     particles.length = 0;
@@ -1215,12 +1413,15 @@
       state.shakeTime = Math.max(0, state.shakeTime - dt);
     }
 
+    updateLevelTransition(dt);
+
     bird.blinkTimer -= dt;
     if (bird.blinkTimer <= -0.11) {
       bird.blinkTimer = 2.4 + Math.random() * 2.5;
     }
 
     updateParticles(dt);
+    updateEnvParticles(dt, state.currentLevel);
 
     if (state.mode === GAME_STATE.HOME) {
       const idleSpeed = 52;
@@ -1293,29 +1494,663 @@
     targetCtx.closePath();
   }
 
-  function drawSkyAndHorizon() {
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, PLAYABLE_HEIGHT);
-    skyGrad.addColorStop(0, '#3ca8d6');
-    skyGrad.addColorStop(0.55, '#6cd0e8');
-    skyGrad.addColorStop(1, '#bceff7');
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, LOGICAL_WIDTH, PLAYABLE_HEIGHT);
+  // ============================================================================
+  // Environment Particle System (snow / stars / embers / glow)
+  // ============================================================================
 
-    const sunGrad = ctx.createRadialGradient(325, 86, 8, 325, 86, 82);
-    sunGrad.addColorStop(0, 'rgba(255, 250, 210, 0.92)');
-    sunGrad.addColorStop(0.35, 'rgba(255, 245, 180, 0.35)');
-    sunGrad.addColorStop(1, 'rgba(255, 245, 180, 0)');
-    ctx.fillStyle = sunGrad;
-    ctx.beginPath();
-    ctx.arc(325, 86, 82, 0, Math.PI * 2);
+  function spawnEnvParticles(theme) {
+    const type = theme.envParticleType;
+    if (type === 'snow') {
+      // Seed initial snowflakes across the screen
+      for (let i = 0; i < 42; i += 1) {
+        envParticles.push({
+          type: 'snow',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: Math.random() * PLAYABLE_HEIGHT,
+          r: 1.4 + Math.random() * 2.2,
+          speed: 28 + Math.random() * 38,
+          drift: (Math.random() - 0.5) * 18,
+          life: 1,
+        });
+      }
+    } else if (type === 'stars') {
+      // Seed a star-field — fixed positions, only twinkle phase varies
+      for (let i = 0; i < 55; i += 1) {
+        envParticles.push({
+          type: 'star',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: Math.random() * PLAYABLE_HEIGHT * 0.78,
+          r: 0.8 + Math.random() * 1.8,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.9 + Math.random() * 1.8,
+        });
+      }
+    } else if (type === 'embers') {
+      for (let i = 0; i < 28; i += 1) {
+        envParticles.push({
+          type: 'ember',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: PLAYABLE_HEIGHT * (0.4 + Math.random() * 0.6),
+          vx: (Math.random() - 0.5) * 30,
+          vy: -(18 + Math.random() * 45),
+          r: 1.2 + Math.random() * 1.8,
+          life: Math.random(),
+          maxLife: 0.8 + Math.random() * 1.2,
+          color: Math.random() < 0.5 ? '#ff8c20' : '#ffcc40',
+        });
+      }
+    } else if (type === 'glow') {
+      // Sunset glow motes — slow horizontal drifters
+      for (let i = 0; i < 18; i += 1) {
+        envParticles.push({
+          type: 'glow',
+          x: Math.random() * LOGICAL_WIDTH,
+          y: PLAYABLE_HEIGHT * (0.2 + Math.random() * 0.65),
+          r: 2.5 + Math.random() * 3.5,
+          vx: 4 + Math.random() * 12,
+          vy: (Math.random() - 0.5) * 6,
+          life: Math.random(),
+          maxLife: 2.5 + Math.random() * 2,
+          color: Math.random() < 0.5 ? 'rgba(255,180,80,' : 'rgba(255,120,60,',
+        });
+      }
+    }
+  }
+
+  function resetEnvParticles(theme) {
+    envParticles.length = 0;
+    spawnEnvParticles(theme);
+  }
+
+  function updateEnvParticles(dt, theme) {
+    const type = theme.envParticleType;
+    if (type === 'none') return;
+
+    const speed = state.mode === GAME_STATE.PLAYING ? getCurrentPipeSpeed() : 52;
+
+    for (let i = envParticles.length - 1; i >= 0; i -= 1) {
+      const p = envParticles[i];
+
+      if (p.type === 'snow') {
+        p.x -= speed * 0.08 * dt + p.drift * dt * 0.5;
+        p.y += p.speed * dt;
+        if (p.y > PLAYABLE_HEIGHT + 6) {
+          p.y = -6;
+          p.x = Math.random() * LOGICAL_WIDTH;
+        }
+        if (p.x < -6) p.x = LOGICAL_WIDTH + 6;
+      } else if (p.type === 'star') {
+        p.phase += p.speed * dt;
+        // Stars don't move — they just twinkle
+      } else if (p.type === 'ember') {
+        p.x += p.vx * dt - speed * 0.05 * dt;
+        p.y += p.vy * dt;
+        p.vy += 8 * dt; // slight gravity
+        p.vx += (Math.random() - 0.5) * 15 * dt;
+        p.life -= dt;
+        if (p.life <= 0) {
+          // Respawn at bottom
+          p.x = Math.random() * LOGICAL_WIDTH;
+          p.y = PLAYABLE_HEIGHT - Math.random() * 20;
+          p.vx = (Math.random() - 0.5) * 30;
+          p.vy = -(18 + Math.random() * 45);
+          p.life = p.maxLife;
+        }
+      } else if (p.type === 'glow') {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0 || p.x > LOGICAL_WIDTH + 20) {
+          p.x = -10;
+          p.y = PLAYABLE_HEIGHT * (0.2 + Math.random() * 0.65);
+          p.life = p.maxLife;
+          p.vx = 4 + Math.random() * 12;
+        }
+      }
+    }
+  }
+
+  function drawEnvParticles(theme) {
+    const type = theme.envParticleType;
+    if (type === 'none' || envParticles.length === 0) return;
+
+    for (let i = 0; i < envParticles.length; i += 1) {
+      const p = envParticles[i];
+
+      if (p.type === 'snow') {
+        const alpha = 0.55 + 0.35 * Math.sin(state.elapsed * 1.2 + i);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#e8f4ff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'star') {
+        const twinkle = 0.5 + 0.5 * Math.sin(p.phase);
+        ctx.save();
+        ctx.globalAlpha = 0.35 + twinkle * 0.65;
+        ctx.fillStyle = '#ffffee';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * (0.7 + twinkle * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'ember') {
+        const alpha = Math.max(0, (p.life / p.maxLife));
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.85;
+        const eg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2);
+        eg.addColorStop(0, p.color);
+        eg.addColorStop(1, 'rgba(255,60,0,0)');
+        ctx.fillStyle = eg;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.type === 'glow') {
+        const alpha = Math.max(0, p.life / p.maxLife);
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.5;
+        ctx.fillStyle = p.color + '0.6)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  // ============================================================================
+  // Level Transition — Canvas Banner
+  // ============================================================================
+
+  const LEVEL_TRANSITION_DURATION = 2.2; // seconds
+
+  function triggerLevelTransition(newTheme) {
+    state.prevLevel = state.currentLevel;
+    state.currentLevel = newTheme;
+    state.levelTransition = LEVEL_TRANSITION_DURATION;
+    state.levelTransitionName = newTheme.name;
+    state.levelTransitionNum = newTheme.level;
+    state.bgBlendAlpha = 0;
+
+    // Update level pill indicator
+    levelNumEl.textContent = newTheme.level;
+    levelNameEl.textContent = newTheme.name;
+    levelPillEl.setAttribute('data-level', newTheme.level);
+
+    // Reset env particles for new theme
+    resetEnvParticles(newTheme);
+
+    vibration.vibrateMilestone();
+  }
+
+  function updateLevelTransition(dt) {
+    if (state.levelTransition <= 0) return;
+    state.levelTransition = Math.max(0, state.levelTransition - dt);
+    // bgBlendAlpha ramps from 0 → 1 over first half of transition
+    state.bgBlendAlpha = Math.min(1, state.bgBlendAlpha + dt * (2 / LEVEL_TRANSITION_DURATION));
+  }
+
+  function drawLevelTransitionBanner() {
+    if (state.levelTransition <= 0) return;
+
+    // Fade in for first 0.3s, stay visible, fade out in last 0.4s
+    const fadeDur = 0.4;
+    let alpha;
+    if (state.levelTransition > LEVEL_TRANSITION_DURATION - fadeDur) {
+      alpha = 1 - (state.levelTransition - (LEVEL_TRANSITION_DURATION - fadeDur)) / fadeDur;
+    } else if (state.levelTransition < fadeDur) {
+      alpha = state.levelTransition / fadeDur;
+    } else {
+      alpha = 1;
+    }
+    alpha = Math.max(0, Math.min(1, alpha));
+
+    const cx = LOGICAL_WIDTH / 2;
+    const cy = PLAYABLE_HEIGHT * 0.38;
+    const w = 290;
+    const h = 68;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Panel
+    ctx.fillStyle = 'rgba(10, 15, 30, 0.72)';
+    traceRoundedRect(ctx, cx - w / 2, cy - h / 2, w, h, 16);
     ctx.fill();
 
-    for (let i = 0; i < clouds.length; i += 1) {
-      drawCloud(clouds[i].x, clouds[i].y, clouds[i].scale);
+    // Border glow  
+    const glowColor = state.currentLevel.level === 5 ? '#ff6020'
+      : state.currentLevel.level === 4 ? '#a070ff'
+      : state.currentLevel.level === 3 ? '#80ddff'
+      : state.currentLevel.level === 2 ? '#ff9050'
+      : '#80e040';
+    ctx.strokeStyle = glowColor;
+    ctx.lineWidth = 2;
+    traceRoundedRect(ctx, cx - w / 2, cy - h / 2, w, h, 16);
+    ctx.stroke();
+
+    // "LEVEL UP!" label
+    ctx.fillStyle = glowColor;
+    ctx.font = '900 11px "Trebuchet MS", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('LEVEL UP!', cx, cy - 16);
+
+    // Level number + name
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 20px "Trebuchet MS", system-ui, sans-serif';
+    ctx.fillText(
+      `Level ${state.levelTransitionNum} — ${state.levelTransitionName}`,
+      cx,
+      cy + 8
+    );
+
+    ctx.restore();
+  }
+
+  // ============================================================================
+  // Level-Aware Environment Rendering
+  // ============================================================================
+
+  function drawSkyForTheme(theme) {
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, PLAYABLE_HEIGHT);
+    for (let i = 0; i < theme.skyStops.length; i += 1) {
+      skyGrad.addColorStop(theme.skyStops[i][0], theme.skyStops[i][1]);
+    }
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, LOGICAL_WIDTH, PLAYABLE_HEIGHT);
+  }
+
+  function drawSunForTheme(theme) {
+    // Moon in Midnight Sky
+    if (theme.level === 4) {
+      // Moon glow
+      const moonGlow = ctx.createRadialGradient(theme.sunX, theme.sunY, 10, theme.sunX, theme.sunY, 55);
+      moonGlow.addColorStop(0, 'rgba(230,230,180,0.18)');
+      moonGlow.addColorStop(1, 'rgba(220,220,100,0)');
+      ctx.fillStyle = moonGlow;
+      ctx.beginPath();
+      ctx.arc(theme.sunX, theme.sunY, 55, 0, Math.PI * 2);
+      ctx.fill();
+      // Moon disk
+      ctx.fillStyle = '#f0f0d0';
+      ctx.beginPath();
+      ctx.arc(theme.sunX, theme.sunY, 20, 0, Math.PI * 2);
+      ctx.fill();
+      // Moon craters
+      ctx.fillStyle = 'rgba(180,180,140,0.35)';
+      ctx.beginPath(); ctx.arc(theme.sunX + 6, theme.sunY - 5, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(theme.sunX - 7, theme.sunY + 6, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(theme.sunX + 2, theme.sunY + 10, 2.5, 0, Math.PI * 2); ctx.fill();
+      return;
     }
 
-    drawHillsLayer(-state.cityOffset, PLAYABLE_HEIGHT);
-    drawHillsLayer(LOGICAL_WIDTH - state.cityOffset, PLAYABLE_HEIGHT);
+    // Lava World: lava sun
+    if (theme.level === 5) {
+      const lavaGlow = ctx.createRadialGradient(theme.sunX, theme.sunY, 12, theme.sunX, theme.sunY, 90);
+      lavaGlow.addColorStop(0, 'rgba(255,160,20,0.75)');
+      lavaGlow.addColorStop(0.4, 'rgba(255,80,0,0.3)');
+      lavaGlow.addColorStop(1, 'rgba(255,40,0,0)');
+      ctx.fillStyle = lavaGlow;
+      ctx.beginPath();
+      ctx.arc(theme.sunX, theme.sunY, 90, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ff8020';
+      ctx.beginPath();
+      ctx.arc(theme.sunX, theme.sunY, 20, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+
+    // Default sun / moon
+    const sunGrad = ctx.createRadialGradient(theme.sunX, theme.sunY, 8, theme.sunX, theme.sunY, 82);
+    sunGrad.addColorStop(0, theme.sunColor);
+    sunGrad.addColorStop(0.35, theme.sunColor.replace('0.92', '0.35').replace('0.98', '0.4').replace('0.95', '0.35').replace('0.85', '0.25'));
+    sunGrad.addColorStop(1, theme.sunGlow);
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(theme.sunX, theme.sunY, 82, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawHillsForTheme(theme, baseY) {
+    // Far hill layer
+    ctx.save();
+    ctx.translate(-state.cityOffset, 0);
+
+    ctx.fillStyle = theme.hillFar;
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.quadraticCurveTo(60, baseY - 68, 130, baseY - 22);
+    ctx.quadraticCurveTo(210, baseY - 82, 290, baseY - 26);
+    ctx.quadraticCurveTo(350, baseY - 64, 400, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Duplicate for seamless scroll
+    ctx.save();
+    ctx.translate(LOGICAL_WIDTH - state.cityOffset, 0);
+    ctx.fillStyle = theme.hillFar;
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.quadraticCurveTo(60, baseY - 68, 130, baseY - 22);
+    ctx.quadraticCurveTo(210, baseY - 82, 290, baseY - 26);
+    ctx.quadraticCurveTo(350, baseY - 64, 400, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Near hill / grass layer
+    ctx.save();
+    ctx.translate(-state.cityOffset, 0);
+    ctx.fillStyle = theme.hillNear;
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    for (let x = 0; x <= 400; x += 40) {
+      const peak = 22 + ((x * 17) % 18);
+      ctx.quadraticCurveTo(x + 20, baseY - peak, x + 40, baseY - 6);
+    }
+    ctx.lineTo(400, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(LOGICAL_WIDTH - state.cityOffset, 0);
+    ctx.fillStyle = theme.hillNear;
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    for (let x = 0; x <= 400; x += 40) {
+      const peak = 22 + ((x * 17) % 18);
+      ctx.quadraticCurveTo(x + 20, baseY - peak, x + 40, baseY - 6);
+    }
+    ctx.lineTo(400, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Volcano silhouettes for Lava World
+  function drawVolcanoes(baseY) {
+    const positions = [
+      { x: -40 + (LOGICAL_WIDTH - state.cityOffset) % LOGICAL_WIDTH, h: 160, w: 110 },
+      { x: 180 + (LOGICAL_WIDTH - state.cityOffset * 0.7) % LOGICAL_WIDTH, h: 120, w: 90 },
+      { x: 320 + (LOGICAL_WIDTH - state.cityOffset * 0.5) % LOGICAL_WIDTH, h: 140, w: 100 },
+    ];
+    for (let i = 0; i < positions.length; i += 1) {
+      const { x, h, w } = positions[i];
+      ctx.fillStyle = '#1a0400';
+      ctx.beginPath();
+      ctx.moveTo(x, baseY);
+      ctx.lineTo(x + w / 2, baseY - h);
+      ctx.lineTo(x + w, baseY);
+      ctx.closePath();
+      ctx.fill();
+      // Lava glow at peak
+      const lavaPeak = ctx.createRadialGradient(x + w / 2, baseY - h, 0, x + w / 2, baseY - h, 28);
+      lavaPeak.addColorStop(0, 'rgba(255,100,0,0.55)');
+      lavaPeak.addColorStop(1, 'rgba(255,60,0,0)');
+      ctx.fillStyle = lavaPeak;
+      ctx.beginPath();
+      ctx.arc(x + w / 2, baseY - h, 28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Snow-capped mountains for Frozen Kingdom
+  function drawFrozenMountains(baseY) {
+    const positions = [
+      { x: (-state.cityOffset) % LOGICAL_WIDTH - 60, h: 200, w: 160 },
+      { x: ((-state.cityOffset) % LOGICAL_WIDTH) + 180, h: 150, w: 130 },
+      { x: ((-state.cityOffset) % LOGICAL_WIDTH) + 340, h: 180, w: 150 },
+    ];
+    for (let i = 0; i < positions.length; i += 1) {
+      const { x, h, w } = positions[i];
+      // Rocky base
+      ctx.fillStyle = '#4a7a9a';
+      ctx.beginPath();
+      ctx.moveTo(x, baseY);
+      ctx.lineTo(x + w / 2, baseY - h);
+      ctx.lineTo(x + w, baseY);
+      ctx.closePath();
+      ctx.fill();
+      // Snow cap
+      ctx.fillStyle = '#e8f4fc';
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.3, baseY - h * 0.6);
+      ctx.lineTo(x + w / 2, baseY - h);
+      ctx.lineTo(x + w * 0.7, baseY - h * 0.6);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Night city silhouette for Midnight Sky
+  function drawNightCity(baseY) {
+    const offset = state.cityOffset * 0.3;
+    const buildings = [
+      { x: 10, w: 36, h: 90 }, { x: 55, w: 24, h: 70 }, { x: 86, w: 40, h: 110 },
+      { x: 134, w: 28, h: 80 }, { x: 170, w: 32, h: 100 }, { x: 210, w: 20, h: 65 },
+      { x: 238, w: 44, h: 120 }, { x: 290, w: 26, h: 85 }, { x: 324, w: 36, h: 95 },
+      { x: 368, w: 28, h: 75 },
+    ];
+    ctx.fillStyle = '#0a0520';
+    for (let i = 0; i < buildings.length; i += 1) {
+      const b = buildings[i];
+      const bx = ((b.x - offset % LOGICAL_WIDTH) + LOGICAL_WIDTH) % LOGICAL_WIDTH;
+      ctx.fillRect(bx, baseY - b.h, b.w, b.h);
+      // Tiny lit windows
+      ctx.fillStyle = 'rgba(220,200,80,0.6)';
+      for (let wy = baseY - b.h + 8; wy < baseY - 4; wy += 14) {
+        for (let wx = bx + 5; wx < bx + b.w - 4; wx += 9) {
+          if (Math.sin(wx * 7.3 + wy * 3.1) > 0.2) {
+            ctx.fillRect(wx, wy, 4, 5);
+          }
+        }
+      }
+      ctx.fillStyle = '#0a0520';
+    }
+  }
+
+  function drawSkyAndHorizon() {
+    const theme = state.currentLevel;
+
+    // If a transition is in progress, blend between prev and current sky
+    if (state.bgBlendAlpha < 1 && state.levelTransition > 0 && state.prevLevel !== state.currentLevel) {
+      drawSkyForTheme(state.prevLevel);
+      ctx.save();
+      ctx.globalAlpha = state.bgBlendAlpha;
+      drawSkyForTheme(theme);
+      ctx.restore();
+    } else {
+      drawSkyForTheme(theme);
+    }
+
+    // Sun / Moon
+    drawSunForTheme(theme);
+
+    // Clouds (level 1 only)
+    if (theme.showClouds) {
+      for (let i = 0; i < clouds.length; i += 1) {
+        drawCloud(clouds[i].x, clouds[i].y, clouds[i].scale);
+      }
+    }
+
+    // Level-specific scenery
+    if (theme.level === 3) {
+      drawFrozenMountains(PLAYABLE_HEIGHT);
+    } else if (theme.level === 4) {
+      drawNightCity(PLAYABLE_HEIGHT);
+    } else if (theme.level === 5) {
+      drawVolcanoes(PLAYABLE_HEIGHT);
+    } else {
+      drawHillsForTheme(theme, PLAYABLE_HEIGHT);
+    }
+
+    // Environmental particles (snow, stars, embers, glow)
+    drawEnvParticles(theme);
+  }
+
+  function drawPipeColumn(x, y, w, h) {
+    if (h <= 0) return;
+    const theme = state.currentLevel;
+
+    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
+    grad.addColorStop(0,    theme.pipeL);
+    grad.addColorStop(0.22, theme.pipeHi);
+    grad.addColorStop(0.45, theme.pipeMid);
+    grad.addColorStop(0.82, theme.pipeR);
+    grad.addColorStop(1,    theme.pipeDark);
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, w, h);
+
+    ctx.fillStyle = theme.pipeShine;
+    ctx.fillRect(x + 8, y, 7, h);
+
+    ctx.strokeStyle = theme.pipeOutline;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(x, y, w, h);
+
+    // Ice crystal decoration on Frozen pipes
+    if (theme.level === 3 && h > 30) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(200,240,255,0.5)';
+      ctx.lineWidth = 1;
+      const midX = x + w / 2;
+      const midY = y + Math.min(h * 0.5, 60);
+      ctx.beginPath();
+      ctx.moveTo(midX, midY - 8); ctx.lineTo(midX, midY + 8);
+      ctx.moveTo(midX - 7, midY); ctx.lineTo(midX + 7, midY);
+      ctx.moveTo(midX - 5, midY - 5); ctx.lineTo(midX + 5, midY + 5);
+      ctx.moveTo(midX + 5, midY - 5); ctx.lineTo(midX - 5, midY + 5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Purple glow on Midnight pipes
+    if (theme.level === 4 && h > 20) {
+      ctx.save();
+      const glowGrad = ctx.createLinearGradient(x, 0, x + w, 0);
+      glowGrad.addColorStop(0, 'rgba(140,60,220,0)');
+      glowGrad.addColorStop(0.5, 'rgba(180,80,255,0.18)');
+      glowGrad.addColorStop(1, 'rgba(140,60,220,0)');
+      ctx.fillStyle = glowGrad;
+      ctx.fillRect(x - 4, y, w + 8, h);
+      ctx.restore();
+    }
+  }
+
+  function drawPipeCap(x, y, w, h) {
+    const theme = state.currentLevel;
+
+    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
+    grad.addColorStop(0,    theme.capL);
+    grad.addColorStop(0.22, theme.capHi);
+    grad.addColorStop(0.48, theme.capMid);
+    grad.addColorStop(0.84, theme.capR);
+    grad.addColorStop(1,    theme.capDark);
+
+    ctx.fillStyle = grad;
+    traceRoundedRect(ctx, x, y, w, h, 5);
+    ctx.fill();
+
+    ctx.fillStyle = theme.pipeShine;
+    ctx.fillRect(x + 9, y + 2, 8, h - 4);
+
+    ctx.strokeStyle = theme.pipeOutline;
+    ctx.lineWidth = 2.5;
+    traceRoundedRect(ctx, x, y, w, h, 5);
+    ctx.stroke();
+
+    // Lava glow rim on pipes
+    if (theme.level === 5) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,100,20,0.4)';
+      ctx.lineWidth = 3;
+      traceRoundedRect(ctx, x - 2, y - 1, w + 4, h + 2, 6);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawGround() {
+    const theme = state.currentLevel;
+    const y = PLAYABLE_HEIGHT;
+
+    const soilGrad = ctx.createLinearGradient(0, y, 0, LOGICAL_HEIGHT);
+    soilGrad.addColorStop(0,    theme.groundSoilTop);
+    soilGrad.addColorStop(0.35, theme.groundSoilTop);
+    soilGrad.addColorStop(1,    theme.groundSoilBot);
+    ctx.fillStyle = soilGrad;
+    ctx.fillRect(0, y, LOGICAL_WIDTH, GROUND_HEIGHT);
+
+    ctx.fillStyle = theme.groundTopStrip;
+    ctx.fillRect(0, y, LOGICAL_WIDTH, 20);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, y, LOGICAL_WIDTH, 16);
+    ctx.clip();
+
+    ctx.fillStyle = theme.groundPattern;
+    for (let sx = -32 - state.groundOffset; sx < LOGICAL_WIDTH + 32; sx += 32) {
+      ctx.beginPath();
+      ctx.moveTo(sx, y + 16);
+      ctx.lineTo(sx + 12, y);
+      ctx.lineTo(sx + 24, y);
+      ctx.lineTo(sx + 12, y + 16);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.fillStyle = theme.groundEdge;
+    ctx.fillRect(0, y + 16, LOGICAL_WIDTH, 4);
+    ctx.fillStyle = theme.groundBorder;
+    ctx.fillRect(0, y, LOGICAL_WIDTH, 2.5);
+
+    ctx.fillStyle = theme.groundPebble;
+    for (let px = 18 - ((state.groundOffset * 1.5) % 48); px < LOGICAL_WIDTH + 48; px += 48) {
+      ctx.beginPath();
+      ctx.ellipse(px, y + 42, 6, 3.5, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(px + 22, y + 66, 4.5, 2.5, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Lava cracks at ground surface
+    if (theme.level === 5) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,80,0,0.55)';
+      ctx.lineWidth = 1.5;
+      for (let lx = 10 - ((state.groundOffset) % 60); lx < LOGICAL_WIDTH + 60; lx += 60) {
+        ctx.beginPath();
+        ctx.moveTo(lx, y + 2);
+        ctx.lineTo(lx + 12, y + 10);
+        ctx.lineTo(lx + 6, y + 18);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Ice lines at ground surface for Frozen Kingdom
+    if (theme.level === 3) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(200,240,255,0.5)';
+      ctx.lineWidth = 1;
+      for (let lx = 5 - ((state.groundOffset) % 40); lx < LOGICAL_WIDTH + 40; lx += 40) {
+        ctx.beginPath();
+        ctx.moveTo(lx, y + 2);
+        ctx.lineTo(lx + 20, y + 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
   }
 
   function drawCloud(x, y, scale) {
@@ -1339,33 +2174,6 @@
     ctx.restore();
   }
 
-  function drawHillsLayer(offsetX, baseY) {
-    ctx.save();
-    ctx.translate(offsetX, 0);
-
-    ctx.fillStyle = '#97dbe3';
-    ctx.beginPath();
-    ctx.moveTo(0, baseY);
-    ctx.quadraticCurveTo(60, baseY - 68, 130, baseY - 22);
-    ctx.quadraticCurveTo(210, baseY - 82, 290, baseY - 26);
-    ctx.quadraticCurveTo(350, baseY - 64, 400, baseY);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#73c99b';
-    ctx.beginPath();
-    ctx.moveTo(0, baseY);
-    for (let x = 0; x <= 400; x += 40) {
-      const peak = 22 + ((x * 17) % 18);
-      ctx.quadraticCurveTo(x + 20, baseY - peak, x + 40, baseY - 6);
-    }
-    ctx.lineTo(400, baseY);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
-  }
-
   function drawPipes() {
     const capWidth = DIFFICULTY.PIPE_CAP_WIDTH;
     const capHeight = DIFFICULTY.PIPE_CAP_HEIGHT;
@@ -1384,94 +2192,6 @@
       const bottomShaftH = Math.max(0, PLAYABLE_HEIGHT - bottomShaftY);
       drawPipeColumn(pipe.x, bottomShaftY, width, bottomShaftH);
       drawPipeCap(pipe.x - capOffset, pipe.bottomY, capWidth, capHeight);
-    }
-  }
-
-  function drawPipeColumn(x, y, w, h) {
-    if (h <= 0) return;
-
-    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
-    grad.addColorStop(0, '#4fa828');
-    grad.addColorStop(0.22, '#91e34b');
-    grad.addColorStop(0.45, '#70c934');
-    grad.addColorStop(0.82, '#449621');
-    grad.addColorStop(1, '#317516');
-
-    ctx.fillStyle = grad;
-    ctx.fillRect(x, y, w, h);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-    ctx.fillRect(x + 8, y, 7, h);
-
-    ctx.strokeStyle = '#255213';
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(x, y, w, h);
-  }
-
-  function drawPipeCap(x, y, w, h) {
-    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
-    grad.addColorStop(0, '#58b72d');
-    grad.addColorStop(0.22, '#9ef058');
-    grad.addColorStop(0.48, '#76d138');
-    grad.addColorStop(0.84, '#479c22');
-    grad.addColorStop(1, '#307415');
-
-    ctx.fillStyle = grad;
-    traceRoundedRect(ctx, x, y, w, h, 5);
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-    ctx.fillRect(x + 9, y + 2, 8, h - 4);
-
-    ctx.strokeStyle = '#255213';
-    ctx.lineWidth = 2.5;
-    traceRoundedRect(ctx, x, y, w, h, 5);
-    ctx.stroke();
-  }
-
-  function drawGround() {
-    const y = PLAYABLE_HEIGHT;
-
-    const soilGrad = ctx.createLinearGradient(0, y, 0, LOGICAL_HEIGHT);
-    soilGrad.addColorStop(0, '#ded195');
-    soilGrad.addColorStop(0.35, '#d2c07a');
-    soilGrad.addColorStop(1, '#b89f58');
-    ctx.fillStyle = soilGrad;
-    ctx.fillRect(0, y, LOGICAL_WIDTH, GROUND_HEIGHT);
-
-    ctx.fillStyle = '#6ec93a';
-    ctx.fillRect(0, y, LOGICAL_WIDTH, 20);
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, y, LOGICAL_WIDTH, 16);
-    ctx.clip();
-
-    ctx.fillStyle = '#8de254';
-    for (let sx = -32 - state.groundOffset; sx < LOGICAL_WIDTH + 32; sx += 32) {
-      ctx.beginPath();
-      ctx.moveTo(sx, y + 16);
-      ctx.lineTo(sx + 12, y);
-      ctx.lineTo(sx + 24, y);
-      ctx.lineTo(sx + 12, y + 16);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-
-    ctx.fillStyle = '#499923';
-    ctx.fillRect(0, y + 16, LOGICAL_WIDTH, 4);
-    ctx.fillStyle = '#2c5c15';
-    ctx.fillRect(0, y, LOGICAL_WIDTH, 2.5);
-
-    ctx.fillStyle = 'rgba(130, 105, 52, 0.24)';
-    for (let px = 18 - ((state.groundOffset * 1.5) % 48); px < LOGICAL_WIDTH + 48; px += 48) {
-      ctx.beginPath();
-      ctx.ellipse(px, y + 42, 6, 3.5, 0.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(px + 22, y + 66, 4.5, 2.5, -0.3, 0, Math.PI * 2);
-      ctx.fill();
     }
   }
 
@@ -1711,6 +2431,11 @@
     drawGround();
     drawBird();
 
+    // Level-up banner drawn on top of everything (except flash)
+    if (state.mode === GAME_STATE.PLAYING) {
+      drawLevelTransitionBanner();
+    }
+
     ctx.restore();
 
     if (state.flashAlpha > 0) {
@@ -1878,6 +2603,7 @@
 
   updateCanvasResolution();
   syncAllUI();
+  spawnEnvParticles(LEVEL_THEMES[0]); // seed initial env particles
   navigateToScreen(SCREEN.HOME);
   render();
   window.requestAnimationFrame(gameLoop);
